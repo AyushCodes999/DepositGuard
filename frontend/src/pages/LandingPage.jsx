@@ -289,7 +289,7 @@ const INSPECTION_SUITES_DATA = [
     icon: "🛋️",
     color: "emerald",
     bgGradient: "from-emerald-50/90 via-white to-teal-50/40 dark:from-emerald-500/10 dark:via-[#0D141F] dark:to-[#0D141F]",
-    border: "border-emerald-200 hover:border-emerald-400 dark:border-white/[0.08] dark:hover:border-emerald-400/40",
+    border: "border-emerald-200 hover:border-emerald-400 dark:border-white/[0.08] dark:hover:border-emerald-400 dark:hover:border-emerald-400/40",
     accent: "text-emerald-800 bg-emerald-50 border-emerald-200 dark:text-emerald-300 dark:bg-emerald-500/15 dark:border-emerald-400/25",
     badge: "Security & Balcony",
     highlight: "Entrance Lock Proof",
@@ -631,7 +631,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
             <button
               type="button"
               onClick={() => triggerInteractiveBrandReplay({ withSound: true })}
-              className={`hidden sm:inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide border backdrop-blur-sm transition-all duration-200 cursor-pointer ${isDay ? "bg-white/65 hover:bg-white border-stone-300/80 hover:border-emerald-700/40 text-stone-600 hover:text-emerald-800 shadow-sm" : "bg-white/[0.06] hover:bg-white/[0.12] border-white/15 hover:border-emerald-400/40 text-slate-300 hover:text-emerald-300"}`}
+              className={`hidden sm:inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide border backdrop-blur-sm transition-all duration-200 cursor-pointer ${isDay ? "bg-white/65 hover:bg-white border-stone-300/80 hover:border-emerald-700/40 text-stone-600 hover:text-emerald-800 shadow-sm" : "bg-white/[0.06] hover:bg-white/[0.12] border-white/15 hover:border-emerald-400 dark:hover:border-emerald-400/40 text-slate-300 hover:text-emerald-300"}`}
               title="Replay Liquid Glass crest animation & Crystal Vault Shimmer chime"
               aria-label="Replay crest animation with sound"
             >
@@ -817,17 +817,17 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
 
               <div className="grid grid-cols-1 md:grid-cols-4 gap-6 relative z-10">
                 {/* Step 1 */}
-                <div className="bg-gradient-to-br from-emerald-500/10 via-[#0D141F] to-[#0D141F] border border-slate-200/90 hover:border-emerald-600/40 dark:border-white/[0.08] dark:hover:border-emerald-500/40 rounded-3xl p-6 relative transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1.5 group flex flex-col justify-between">
+                <div className="bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/40 border border-emerald-200/90 hover:border-emerald-500 dark:from-emerald-500/10 dark:via-[#0D141F] dark:to-[#0D141F] dark:border-white/[0.08] dark:hover:border-emerald-500/40 rounded-3xl p-6 relative transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1.5 group flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-800 text-slate-900 dark:text-white font-mono font-bold flex items-center justify-center text-sm shadow-md shadow-emerald-700/20 group-hover:scale-110 transition-transform">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-800 text-white font-mono font-bold flex items-center justify-center text-sm shadow-md shadow-emerald-700/20 group-hover:scale-110 transition-transform">
                         01
                       </div>
-                      <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center group-hover:rotate-6 transition-transform">
+                      <div className="w-10 h-10 rounded-xl bg-emerald-100/80 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-400 flex items-center justify-center group-hover:rotate-6 transition-transform">
                         <Camera className="w-5 h-5" />
                       </div>
                     </div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-900 dark:text-emerald-300 border border-emerald-500/25 font-mono">
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100/80 text-emerald-900 border border-emerald-200/90 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/25 font-mono">
                       Day 1 Baseline
                     </span>
                     <h3 className="text-slate-900 dark:text-white font-extrabold text-lg mt-2.5">Document Move-In</h3>
@@ -841,17 +841,17 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                 </div>
 
                 {/* Step 2 */}
-                <div className="bg-gradient-to-br from-amber-50/90 via-white to-orange-50/40 dark:from-amber-500/10 dark:via-[#0D141F] dark:to-[#0D141F] border border-amber-200/90 dark:border-white/[0.08] hover:border-amber-500/40 rounded-3xl p-6 relative transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1.5 group flex flex-col justify-between">
+                <div className="bg-gradient-to-br from-amber-50/90 via-white to-orange-50/40 dark:from-amber-500/10 dark:via-[#0D141F] dark:to-[#0D141F] border border-amber-200/90 dark:border-white/[0.08] hover:border-amber-500 dark:hover:border-amber-500/40 rounded-3xl p-6 relative transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1.5 group flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-600 to-orange-700 text-slate-900 dark:text-white font-mono font-bold flex items-center justify-center text-sm shadow-md shadow-amber-600/20 group-hover:scale-110 transition-transform">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-600 to-orange-700 text-white font-mono font-bold flex items-center justify-center text-sm shadow-md shadow-amber-600/20 group-hover:scale-110 transition-transform">
                         02
                       </div>
-                      <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center group-hover:rotate-6 transition-transform">
+                      <div className="w-10 h-10 rounded-xl bg-amber-100/80 text-amber-800 dark:bg-amber-500/15 dark:text-amber-400 flex items-center justify-center group-hover:rotate-6 transition-transform">
                         <Lock className="w-5 h-5" />
                       </div>
                     </div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25 font-mono">
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100/80 text-amber-900 border border-amber-200/90 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/25 font-mono">
                       Cryptographic Seal
                     </span>
                     <h3 className="text-slate-900 dark:text-white font-extrabold text-lg mt-2.5">Dual-Confirmation Lock</h3>
@@ -859,23 +859,23 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                       Both landlord and tenant approve the baseline. The record is cryptographically sealed with a SHA-256 hash and locked.
                     </p>
                   </div>
-                  <div className="mt-5 pt-3 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center gap-1.5 text-[11px] font-bold text-amber-400">
+                  <div className="mt-5 pt-3 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center gap-1.5 text-[11px] font-bold text-amber-800 dark:text-amber-400">
                     <span>✓ Zero silent edits</span>
                   </div>
                 </div>
 
                 {/* Step 3 */}
-                <div className="bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/40 dark:from-indigo-500/10 dark:via-[#0D141F] dark:to-[#0D141F] border border-indigo-200/90 dark:border-white/[0.08] hover:border-indigo-500/40 rounded-3xl p-6 relative transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1.5 group flex flex-col justify-between">
+                <div className="bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/40 dark:from-indigo-500/10 dark:via-[#0D141F] dark:to-[#0D141F] border border-indigo-200/90 dark:border-white/[0.08] hover:border-indigo-500 dark:hover:border-indigo-500/40 rounded-3xl p-6 relative transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1.5 group flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-700 to-blue-800 text-slate-900 dark:text-white font-mono font-bold flex items-center justify-center text-sm shadow-md shadow-indigo-700/20 group-hover:scale-110 transition-transform">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-700 to-blue-800 text-white font-mono font-bold flex items-center justify-center text-sm shadow-md shadow-indigo-700/20 group-hover:scale-110 transition-transform">
                         03
                       </div>
-                      <div className="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center group-hover:rotate-6 transition-transform">
+                      <div className="w-10 h-10 rounded-xl bg-indigo-100/80 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-400 flex items-center justify-center group-hover:rotate-6 transition-transform">
                         <Bot className="w-5 h-5" />
                       </div>
                     </div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25 font-mono">
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100/80 text-indigo-900 border border-indigo-200/90 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/25 font-mono">
                       GuardBot AI Engine
                     </span>
                     <h3 className="text-slate-900 dark:text-white font-extrabold text-lg mt-2.5">AI Move-Out Triage</h3>
@@ -883,23 +883,23 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                       Compare move-out condition against locked baseline. AI distinguishes normal wear & tear from chargeable damage under MTA 2021.
                     </p>
                   </div>
-                  <div className="mt-5 pt-3 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center gap-1.5 text-[11px] font-bold text-indigo-400">
+                  <div className="mt-5 pt-3 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center gap-1.5 text-[11px] font-bold text-indigo-800 dark:text-indigo-400">
                     <span>✓ Statutory wear vs damage</span>
                   </div>
                 </div>
 
                 {/* Step 4 */}
-                <div className="bg-gradient-to-br from-purple-50/90 via-white to-pink-50/40 dark:from-purple-500/10 dark:via-[#0D141F] dark:to-[#0D141F] border border-purple-200/90 dark:border-white/[0.08] hover:border-purple-500/40 rounded-3xl p-6 relative transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1.5 group flex flex-col justify-between">
+                <div className="bg-gradient-to-br from-purple-50/90 via-white to-pink-50/40 dark:from-purple-500/10 dark:via-[#0D141F] dark:to-[#0D141F] border border-purple-200/90 dark:border-white/[0.08] hover:border-purple-500 dark:hover:border-purple-500/40 rounded-3xl p-6 relative transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1.5 group flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-700 to-pink-800 text-slate-900 dark:text-white font-mono font-bold flex items-center justify-center text-sm shadow-md shadow-purple-700/20 group-hover:scale-110 transition-transform">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-700 to-pink-800 text-white font-mono font-bold flex items-center justify-center text-sm shadow-md shadow-purple-700/20 group-hover:scale-110 transition-transform">
                         04
                       </div>
-                      <div className="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center group-hover:rotate-6 transition-transform">
+                      <div className="w-10 h-10 rounded-xl bg-purple-100/80 text-purple-800 dark:bg-purple-500/15 dark:text-purple-400 flex items-center justify-center group-hover:rotate-6 transition-transform">
                         <FileCheck2 className="w-5 h-5" />
                       </div>
                     </div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/25 font-mono">
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-purple-100/80 text-purple-900 border border-purple-200/90 dark:bg-purple-500/15 dark:text-purple-300 dark:border-purple-500/25 font-mono">
                       Legal Notarization
                     </span>
                     <h3 className="text-slate-900 dark:text-white font-extrabold text-lg mt-2.5">Settlement & PDF Export</h3>
@@ -907,7 +907,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                       Agree on itemized deductions and download a formal, tamper-evident ReportLab PDF report for legal security.
                     </p>
                   </div>
-                  <div className="mt-5 pt-3 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center gap-1.5 text-[11px] font-bold text-purple-400">
+                  <div className="mt-5 pt-3 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center gap-1.5 text-[11px] font-bold text-purple-800 dark:text-purple-400">
                     <span>✓ Court-admissible proof</span>
                   </div>
                 </div>
@@ -997,12 +997,12 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search area, title, city..."
-                      className="w-full sm:w-56 bg-slate-50 dark:bg-[#070B11] border border-slate-200 dark:border-white/[0.1] rounded-xl px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition"
+                      className="w-full sm:w-56 bg-slate-50 dark:bg-[#070B11] border border-slate-200 dark:border-white/[0.1] rounded-xl px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-600 focus:bg-white dark:focus:bg-[#070B11] dark:focus:border-emerald-500 transition"
                     />
                     {searchQuery && (
                       <button
                         onClick={() => setSearchQuery("")}
-                        className="absolute right-2.5 top-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-600 dark:text-slate-400 text-xs cursor-pointer"
+                        className="absolute right-2.5 top-1.5 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 text-xs cursor-pointer"
                         aria-label="Clear search"
                       >
                         &times;
@@ -1023,7 +1023,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                         onClick={() => setSortBy(id)}
                         className={`inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg transition font-medium cursor-pointer ${sortBy === id
                           ? "bg-white dark:bg-white/[0.12] text-slate-900 dark:text-white shadow-sm font-semibold"
-                          : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:text-white"
+                          : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                           }`}
                       >
                         <Icon className="w-3 h-3" />
@@ -1063,7 +1063,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                       setBhkFilter("all");
                       setSearchQuery("");
                     }}
-                    className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:text-emerald-300 underline underline-offset-2 cursor-pointer"
+                    className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 dark:text-emerald-400 dark:hover:text-emerald-300 underline underline-offset-2 cursor-pointer"
                   >
                     Reset filters
                   </button>
@@ -1074,7 +1074,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
             {/* =========================================================================
               CIRCULAR GALLERY 3D WHEEL
           ========================================================================= */}
-            <div className="relative w-full rounded-3xl border border-white/[0.08] bg-white/75 dark:bg-[#0D141F]/80 border-slate-200/90 dark:border-white/[0.08] p-4 sm:p-6 shadow-xl dark:shadow-2xl mb-16">
+            <div className="relative w-full rounded-3xl border border-slate-200/90 bg-white/75 dark:bg-[#0D141F]/80 dark:border-white/[0.08] p-4 sm:p-6 shadow-xl dark:shadow-2xl mb-16">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between px-2 pt-1 pb-3 text-xs text-slate-600 dark:text-slate-400 gap-2">
                 <div className="flex items-center gap-2 font-medium text-emerald-700 dark:text-emerald-400">
                   <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
@@ -1164,7 +1164,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                         }`}
                     >
                       {/* Image & Badges */}
-                      <div className="relative h-56 w-full overflow-hidden bg-[#070B11]">
+                      <div className="relative h-56 w-full overflow-hidden bg-slate-100 dark:bg-[#070B11]">
                         <img
                           src={p.image}
                           alt={p.title}
@@ -1176,28 +1176,28 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                         {/* Top badges */}
                         <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                           {p.isUserListed ? (
-                            <span className="bg-emerald-500 text-slate-950 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+                            <span className="bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
                               <span>★</span>
                               <span>Listed By You (Active)</span>
                             </span>
                           ) : (
-                            <span className="bg-[#070B11]/85 border border-white/15 text-slate-800 dark:text-slate-200 text-[10px] font-semibold px-2.5 py-1 rounded-full shadow-sm backdrop-blur-sm flex items-center gap-1">
+                            <span className="bg-white/95 border border-slate-200 text-slate-800 dark:bg-[#070B11]/85 dark:border-white/15 dark:text-slate-200 text-[10px] font-semibold px-2.5 py-1 rounded-full shadow-sm backdrop-blur-sm flex items-center gap-1">
                               <span>🛡️</span>
                               <span>MTA 2021 Compliant</span>
                             </span>
                           )}
-                          <span className="bg-[#070B11]/85 border border-white/15 text-amber-400 text-[10px] font-bold px-2 py-1 rounded-full shadow-sm backdrop-blur-sm">
+                          <span className="bg-white/95 border border-slate-200 text-amber-600 dark:bg-[#070B11]/85 dark:border-white/15 dark:text-amber-400 text-[10px] font-bold px-2 py-1 rounded-full shadow-sm backdrop-blur-sm">
                             ★ {p.popularity}% Popular
                           </span>
                         </div>
 
                         {/* Bottom photo overlay info */}
                         <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs">
-                          <span className="bg-[#070B11]/85 text-slate-800 dark:text-slate-200 border border-white/10 px-2.5 py-1 rounded-lg backdrop-blur-sm font-medium shadow-sm flex items-center gap-1">
+                          <span className="bg-white/90 text-slate-800 dark:bg-[#070B11]/85 dark:text-slate-200 dark:border-white/10 px-2.5 py-1 rounded-lg backdrop-blur-sm font-medium shadow-sm flex items-center gap-1">
                             <span>📍</span>
                             <span>{p.distance_km} km away &bull; {p.locality || p.city}</span>
                           </span>
-                          <span className="bg-emerald-950/90 border border-emerald-500/35 text-emerald-900 dark:text-emerald-300 text-[11px] font-bold px-2 py-0.5 rounded-md backdrop-blur-sm">
+                          <span className="bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/90 dark:border-emerald-500/35 dark:text-emerald-300 text-[11px] font-bold px-2 py-0.5 rounded-md backdrop-blur-sm">
                             {p.bhk || "2 BHK"}
                           </span>
                         </div>
@@ -1206,7 +1206,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                       {/* Content */}
                       <div className="p-5 flex-1 flex flex-col justify-between">
                         <div>
-                          <h4 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:text-emerald-400 transition leading-snug">
+                          <h4 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-900 dark:group-hover:text-emerald-400 transition leading-snug">
                             {p.title}
                           </h4>
                           <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 line-clamp-1">
@@ -1239,16 +1239,16 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                                 e.stopPropagation();
                                 handleOpenLandlordProfile(p);
                               }}
-                              className="flex items-center gap-1.5 group/landlord hover:text-emerald-700 dark:text-emerald-400 transition cursor-pointer text-left focus:outline-none"
+                              className="flex items-center gap-1.5 group/landlord hover:text-emerald-800 dark:hover:text-emerald-400 transition cursor-pointer text-left focus:outline-none"
                               title={`Click to view ${p.landlord_name}'s Profile & Contact Info (Gmail/Phone)`}
                             >
-                              <span className="w-6 h-6 rounded-full bg-white/[0.08] group-hover/landlord:bg-emerald-500/20 group-hover/landlord:border-emerald-500/40 border border-white/15 flex items-center justify-center text-[11px] text-slate-800 dark:text-slate-200 group-hover/landlord:text-emerald-700 dark:text-emerald-400 font-bold transition">
+                              <span className="w-6 h-6 rounded-full bg-slate-200 border border-slate-300 text-slate-700 group-hover/landlord:bg-emerald-100 group-hover/landlord:border-emerald-300 group-hover/landlord:text-emerald-800 dark:bg-white/[0.08] dark:border-white/15 dark:text-slate-200 dark:group-hover/landlord:bg-emerald-500/20 dark:group-hover/landlord:border-emerald-500/40 dark:group-hover/landlord:text-emerald-400 flex items-center justify-center text-[11px] font-bold transition">
                                 {(p.landlord_name || "L")[0]}
                               </span>
-                              <span className="text-slate-700 dark:text-slate-300 group-hover/landlord:text-emerald-700 dark:text-emerald-400 font-semibold truncate max-w-[130px] underline decoration-slate-300 group-hover/landlord:decoration-emerald-600 underline-offset-2 transition">
+                              <span className="text-slate-700 dark:text-slate-300 group-hover/landlord:text-emerald-800 dark:group-hover/landlord:text-emerald-400 font-semibold truncate max-w-[130px] underline decoration-slate-300 group-hover/landlord:decoration-emerald-600 underline-offset-2 transition">
                                 {p.landlord_name}
                               </span>
-                              <span className="text-[10px] text-emerald-700 font-mono bg-emerald-50 border border-emerald-200 dark:bg-emerald-500/15 dark:border-emerald-500/30 px-1 py-0.2 rounded group-hover/landlord:bg-emerald-100 transition hidden sm:inline">
+                              <span className="text-[10px] text-emerald-700 dark:text-emerald-300 font-mono bg-emerald-50 border border-emerald-200 dark:bg-emerald-500/15 dark:border-emerald-500/30 px-1 py-0.2 rounded group-hover/landlord:bg-emerald-100 dark:group-hover/landlord:bg-emerald-500/25 transition hidden sm:inline">
                                 ↗
                               </span>
                             </button>
@@ -1290,7 +1290,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                         <div className="mt-5 pt-4 border-t border-slate-200/80 dark:border-white/[0.08] flex items-center gap-2">
                           <button
                             onClick={() => setSelectedPropertyModal(p)}
-                            className="flex-1 py-2.5 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-800 dark:text-slate-200 border border-white/[0.1] font-semibold text-xs transition text-center shadow-sm cursor-pointer"
+                            className="flex-1 py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] dark:text-slate-200 dark:border-white/[0.1] font-semibold text-xs transition text-center shadow-sm cursor-pointer"
                           >
                             View Baseline
                           </button>
@@ -1302,7 +1302,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                                 onNavigate("auth", { initialMode: "register", initialRole: "tenant" });
                               }
                             }}
-                            className="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-bold text-xs transition text-center shadow-md shadow-emerald-950/40 cursor-pointer"
+                            className="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-bold text-xs transition text-center shadow-md shadow-slate-900/10 dark:shadow-emerald-950/40 cursor-pointer"
                           >
                             {user ? "Open Dashboard" : "Request Baseline"}
                           </button>
@@ -1358,13 +1358,13 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Pillar 1 */}
-              <div className="bg-gradient-to-br from-orange-50/95 via-white to-rose-50/40 dark:from-orange-500/10 dark:via-[#0D141F] dark:to-[#0D141F] border border-orange-200/90 dark:border-white/[0.08] hover:border-orange-400/40 rounded-3xl p-7 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 shadow-sm group flex flex-col justify-between">
+              <div className="bg-gradient-to-br from-orange-50/95 via-white to-rose-50/40 dark:from-orange-500/10 dark:via-[#0D141F] dark:to-[#0D141F] border border-orange-200/90 dark:border-white/[0.08] hover:border-orange-400 dark:hover:border-orange-400/40 rounded-3xl p-7 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 shadow-sm group flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-orange-500/15 border border-orange-500/25 flex items-center justify-center text-orange-400 shadow-sm group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                    <div className="w-12 h-12 rounded-2xl bg-orange-100/90 border border-orange-200 text-orange-700 dark:bg-orange-500/15 dark:border-orange-500/25 dark:text-orange-400 flex items-center justify-center shadow-sm group-hover:scale-110 group-hover:rotate-6 transition-transform">
                       <Paintbrush className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-bold px-3 py-1 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/25 font-mono shadow-sm">
+                    <span className="text-[10px] font-bold px-3 py-1 rounded-full bg-orange-100 text-orange-900 border border-orange-200 dark:bg-orange-500/15 dark:text-orange-300 dark:border-orange-500/25 font-mono shadow-sm">
                       ₹15k–₹45k Dispute
                     </span>
                   </div>
@@ -1374,26 +1374,26 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                     nail holes, and natural discolouration under Model Tenancy Act wear-and-tear standards.
                   </p>
                 </div>
-                <div className="mt-5 pt-3.5 border-t border-slate-200/70 dark:border-white/[0.07] space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300 font-semibold">
+                <div className="mt-5 pt-3.5 border-t border-slate-200/70 dark:border-white/[0.07] space-y-1.5 text-[11px] text-orange-950 dark:text-slate-300 font-semibold">
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-4 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-[10px]">✓</span>
+                    <span className="w-4 h-4 rounded-full bg-orange-200/80 text-orange-900 dark:bg-orange-500/20 dark:text-orange-300 flex items-center justify-center text-[10px]">✓</span>
                     <span>Pre-existing nail holes & seepage locked</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-4 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-[10px]">✓</span>
+                    <span className="w-4 h-4 rounded-full bg-orange-200/80 text-orange-900 dark:bg-orange-500/20 dark:text-orange-300 flex items-center justify-center text-[10px]">✓</span>
                     <span>Faded paint non-chargeable under MTA</span>
                   </div>
                 </div>
               </div>
 
               {/* Pillar 2 */}
-              <div className="bg-gradient-to-br from-sky-50/95 via-white to-blue-50/40 dark:from-sky-500/10 dark:via-[#0D141F] dark:to-[#0D141F] border border-sky-200/90 dark:border-white/[0.08] hover:border-sky-400/40 rounded-3xl p-7 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 shadow-sm group flex flex-col justify-between">
+              <div className="bg-gradient-to-br from-sky-50/95 via-white to-blue-50/40 dark:from-sky-500/10 dark:via-[#0D141F] dark:to-[#0D141F] border border-sky-200/90 dark:border-white/[0.08] hover:border-sky-400 dark:hover:border-sky-400/40 rounded-3xl p-7 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 shadow-sm group flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/25 flex items-center justify-center text-sky-400 shadow-sm group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                    <div className="w-12 h-12 rounded-2xl bg-sky-100/90 border border-sky-200 text-sky-700 dark:bg-sky-500/15 dark:border-sky-500/25 dark:text-sky-400 flex items-center justify-center shadow-sm group-hover:scale-110 group-hover:rotate-6 transition-transform">
                       <Zap className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-bold px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/25 font-mono shadow-sm">
+                    <span className="text-[10px] font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-900 border border-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/25 font-mono shadow-sm">
                       Zero Utility Arrears
                     </span>
                   </div>
@@ -1403,26 +1403,26 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                     so tenants never pay for previous occupants’ unpaid consumption.
                   </p>
                 </div>
-                <div className="mt-5 pt-3.5 border-t border-slate-200/70 dark:border-white/[0.07] space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300 font-semibold">
+                <div className="mt-5 pt-3.5 border-t border-slate-200/70 dark:border-white/[0.07] space-y-1.5 text-[11px] text-sky-950 dark:text-slate-300 font-semibold">
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-4 rounded-full bg-sky-500/20 text-sky-300 flex items-center justify-center text-[10px]">✓</span>
+                    <span className="w-4 h-4 rounded-full bg-sky-200/80 text-sky-900 dark:bg-sky-500/20 dark:text-sky-300 flex items-center justify-center text-[10px]">✓</span>
                     <span>Day 1 photo verification of kWh meter</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-4 rounded-full bg-sky-500/20 text-sky-300 flex items-center justify-center text-[10px]">✓</span>
+                    <span className="w-4 h-4 rounded-full bg-sky-200/80 text-sky-900 dark:bg-sky-500/20 dark:text-sky-300 flex items-center justify-center text-[10px]">✓</span>
                     <span>Water & PNG gas counter verification</span>
                   </div>
                 </div>
               </div>
 
               {/* Pillar 3 */}
-              <div className="bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/40 dark:from-emerald-500/10 dark:via-[#0D141F] dark:to-[#0D141F] border border-emerald-200/90 dark:border-white/[0.08] hover:border-emerald-400/40 rounded-3xl p-7 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 shadow-sm group flex flex-col justify-between">
+              <div className="bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/40 dark:from-emerald-500/10 dark:via-[#0D141F] dark:to-[#0D141F] border border-emerald-200/90 dark:border-white/[0.08] hover:border-emerald-400 dark:hover:border-emerald-400/40 rounded-3xl p-7 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 shadow-sm group flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shadow-sm group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                    <div className="w-12 h-12 rounded-2xl bg-emerald-100/90 border border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/25 dark:text-emerald-400 flex items-center justify-center shadow-sm group-hover:scale-110 group-hover:rotate-6 transition-transform">
                       <Lock className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-900 dark:text-emerald-300 border border-emerald-500/25 font-mono shadow-sm">
+                    <span className="text-[10px] font-bold px-3 py-1 rounded-full bg-emerald-100/80 text-emerald-900 border border-emerald-200/90 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/25 font-mono shadow-sm">
                       SHA-256 Notarized
                     </span>
                   </div>
@@ -1432,13 +1432,13 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                     is sealed with a SHA-256 hash. Any post-lock update must be an append-only amendment.
                   </p>
                 </div>
-                <div className="mt-5 pt-3.5 border-t border-slate-200/70 dark:border-white/[0.07] space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300 font-semibold">
+                <div className="mt-5 pt-3.5 border-t border-slate-200/70 dark:border-white/[0.07] space-y-1.5 text-[11px] text-emerald-950 dark:text-slate-300 font-semibold">
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 flex items-center justify-center text-[10px]">✓</span>
+                    <span className="w-4 h-4 rounded-full bg-emerald-200/80 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-300 flex items-center justify-center text-[10px]">✓</span>
                     <span>Dual digital signatures required to seal</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 flex items-center justify-center text-[10px]">✓</span>
+                    <span className="w-4 h-4 rounded-full bg-emerald-200/80 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-300 flex items-center justify-center text-[10px]">✓</span>
                     <span>Append-only amendment ledger</span>
                   </div>
                 </div>
@@ -1504,7 +1504,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                   <div>
                     <h3 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                       {INSPECTION_SUITES_DATA[selectedSuiteIndex].name} Checklist
-                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-900 dark:text-emerald-300 border border-emerald-500/25 font-mono font-bold">
+                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-100/80 text-emerald-900 border border-emerald-200/90 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/25 font-mono font-bold">
                         {INSPECTION_SUITES_DATA[selectedSuiteIndex].items.length} Standard Checks
                       </span>
                     </h3>
@@ -1516,7 +1516,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
 
                 <button
                   onClick={() => setSelectedSuiteIndex(null)}
-                  className="self-end sm:self-center text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-800 dark:text-slate-200 border border-white/10 transition cursor-pointer"
+                  className="self-end sm:self-center text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] dark:text-slate-200 dark:border-white/10 transition cursor-pointer"
                 >
                   ✕ Close Preview
                 </button>
@@ -1528,7 +1528,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                     key={i}
                     className="p-3.5 rounded-2xl bg-slate-50/85 dark:bg-[#070B11]/85 border border-slate-200/80 dark:border-white/[0.06] hover:border-emerald-500/40 hover:bg-white dark:hover:bg-[#0D141F] transition-all shadow-sm flex items-start gap-2.5"
                   >
-                    <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                       ✓
                     </span>
                     <div>
@@ -1587,24 +1587,24 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
       ========================================================================= */}
       {selectedPropertyModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-slate-900/40 dark:bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200"
           onClick={() => setSelectedPropertyModal(null)}
         >
           <div
-            className="bg-white dark:bg-[#0D141F] border border-slate-200/90 dark:border-white/[0.1] rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-[0_24px_80px_rgba(0,0,0,0.8)] relative text-left text-slate-100"
+            className="bg-white dark:bg-[#0D141F] border border-slate-200/90 dark:border-white/[0.1] rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl dark:shadow-[0_24px_80px_rgba(0,0,0,0.8)] relative text-left text-slate-900 dark:text-slate-100"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}
             <button
               onClick={() => setSelectedPropertyModal(null)}
-              className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/60 border border-white/15 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:text-white flex items-center justify-center text-lg transition shadow-sm cursor-pointer"
+              className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/90 border border-slate-200 text-slate-600 hover:text-slate-900 dark:bg-black/60 dark:border-white/15 dark:text-slate-300 dark:hover:text-white flex items-center justify-center text-lg transition shadow-sm cursor-pointer"
               aria-label="Close modal"
             >
               &times;
             </button>
 
             {/* Modal Image */}
-            <div className="relative h-64 sm:h-72 -mx-6 sm:-mx-7 -mt-6 sm:-mt-7 mb-6 overflow-hidden bg-[#070B11] rounded-t-3xl">
+            <div className="relative h-64 sm:h-72 -mx-6 sm:-mx-7 -mt-6 sm:-mt-7 mb-6 overflow-hidden bg-slate-100 dark:bg-[#070B11] rounded-t-3xl">
               <img
                 src={selectedPropertyModal.image}
                 alt={selectedPropertyModal.title}
@@ -1613,23 +1613,23 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
               <div className="absolute top-4 left-4 flex items-center gap-2">
                 {selectedPropertyModal.isUserListed ? (
-                  <span className="bg-slate-900 text-slate-900 dark:text-white text-xs font-black px-3 py-1 rounded-full shadow-md">
+                  <span className="bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 text-xs font-black px-3 py-1 rounded-full shadow-md">
                     ★ LISTED BY YOU
                   </span>
                 ) : (
-                  <span className="bg-[#070B11]/85 border border-white/15 text-slate-800 dark:text-slate-200 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
+                  <span className="bg-white/95 border border-slate-200 text-slate-800 dark:bg-[#070B11]/85 dark:border-white/15 dark:text-slate-200 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
                     🛡️ MTA 2021 COMPLIANT
                   </span>
                 )}
-                <span className="bg-[#070B11]/85 border border-white/15 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">
+                <span className="bg-white/95 border border-slate-200 text-amber-600 dark:bg-[#070B11]/85 dark:border-white/15 dark:text-amber-400 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">
                   ★ {selectedPropertyModal.popularity}% Popular
                 </span>
               </div>
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs">
-                <span className="bg-[#070B11]/85 border border-white/10 text-slate-800 dark:text-slate-200 px-3 py-1 rounded-lg backdrop-blur-sm font-medium shadow-sm">
+                <span className="bg-white/95 text-slate-800 dark:bg-[#070B11]/85 dark:border-white/10 dark:text-slate-200 px-3 py-1 rounded-lg backdrop-blur-sm font-medium shadow-sm">
                   📍 {selectedPropertyModal.distance_km} km away &bull; {selectedPropertyModal.city}
                 </span>
-                <span className="bg-emerald-950/90 border border-emerald-500/35 text-emerald-900 dark:text-emerald-300 font-bold px-3 py-1 rounded-md backdrop-blur-sm">
+                <span className="bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/90 dark:border-emerald-500/35 dark:text-emerald-300 font-bold px-3 py-1 rounded-md backdrop-blur-sm">
                   {selectedPropertyModal.bhk || "2 BHK"} &bull; {selectedPropertyModal.property_type || "Apartment"}
                 </span>
               </div>
@@ -1672,7 +1672,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
             </div>
 
             {/* Baseline Inspection Guarantee */}
-            <div className="mt-5 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl">
+            <div className="mt-5 p-4 bg-emerald-50/80 border border-emerald-200/80 dark:bg-emerald-500/10 dark:border-emerald-500/20 rounded-2xl">
               <div className="flex items-center gap-2 text-emerald-900 dark:text-emerald-300 font-bold text-xs uppercase tracking-wider font-mono">
                 <span>🔒</span>
                 <span>SHA-256 Tamper-Evident Condition Baseline</span>
@@ -1689,18 +1689,18 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
               <button
                 type="button"
                 onClick={() => handleOpenLandlordProfile(selectedPropertyModal)}
-                className="flex items-center gap-2.5 text-left group/modal-landlord hover:bg-white/[0.04] p-2 -m-2 rounded-2xl border border-transparent hover:border-white/10 transition cursor-pointer"
+                className="flex items-center gap-2.5 text-left group/modal-landlord hover:bg-emerald-50/80 p-2 -m-2 rounded-2xl border border-transparent hover:border-emerald-200 dark:hover:bg-white/[0.04] dark:hover:border-white/10 transition cursor-pointer"
                 title="Click to view Landlord Profile, Gmail, and Contact Details"
               >
-                <div className="w-10 h-10 rounded-full bg-white/[0.08] group-hover/modal-landlord:bg-emerald-500/20 border border-white/15 group-hover/modal-landlord:border-emerald-300 flex items-center justify-center text-sm text-slate-800 dark:text-slate-200 group-hover/modal-landlord:text-emerald-700 dark:text-emerald-400 font-bold transition">
+                <div className="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 text-slate-800 group-hover/modal-landlord:bg-emerald-100 group-hover/modal-landlord:border-emerald-300 group-hover/modal-landlord:text-emerald-800 dark:bg-white/[0.08] dark:group-hover/modal-landlord:bg-emerald-500/20 dark:border-white/15 dark:text-slate-200 dark:group-hover/modal-landlord:text-emerald-400 flex items-center justify-center text-sm font-bold transition">
                   {(selectedPropertyModal.landlord_name || "L")[0]}
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover/modal-landlord:text-emerald-700 dark:text-emerald-400 underline decoration-slate-300 group-hover/modal-landlord:decoration-emerald-600 underline-offset-2 transition block">
+                    <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover/modal-landlord:text-emerald-800 dark:group-hover/modal-landlord:text-emerald-400 underline decoration-slate-300 group-hover/modal-landlord:decoration-emerald-600 underline-offset-2 transition block">
                       {selectedPropertyModal.landlord_name}
                     </span>
-                    <span className="text-[10px] bg-emerald-500/15 text-emerald-900 dark:text-emerald-300 font-bold px-1.5 py-0.2 rounded font-mono">
+                    <span className="text-[10px] bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 font-bold px-1.5 py-0.2 rounded font-mono">
                       View Profile ↗
                     </span>
                   </div>
@@ -1719,7 +1719,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
             <div className="mt-6 flex items-center gap-3">
               <button
                 onClick={() => setSelectedPropertyModal(null)}
-                className="py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-800 dark:text-slate-200 border border-white/10 font-semibold text-xs transition cursor-pointer"
+                className="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] dark:text-slate-200 dark:border-white/10 font-semibold text-xs transition cursor-pointer"
               >
                 Close
               </button>
@@ -1732,7 +1732,7 @@ export default function LandingPage({ onNavigate, theme = "night", onToggleTheme
                     onNavigate("auth", { initialMode: "register", initialRole: "tenant" });
                   }
                 }}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-bold text-xs transition text-center shadow-md shadow-emerald-950/40 cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-bold text-xs transition text-center shadow-md shadow-slate-900/10 dark:shadow-emerald-950/40 cursor-pointer"
               >
                 {user ? "Open in Dashboard & Inspect" : "Register to Inspect Property"}
               </button>
