@@ -83,13 +83,13 @@ def register(req: UserRegisterRequest, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(new_profile)
 
-    token = create_access_token(user_id=new_profile.id, email=new_profile.email, role=new_profile.role)
+    token = create_access_token(user_id=str(new_profile.id), email=new_profile.email, role=new_profile.role)
 
     return AuthTokenResponse(
         access_token=token,
         token_type="bearer",
         user=ProfileResponse(
-            id=new_profile.id,
+            id=str(new_profile.id),
             email=new_profile.email,
             full_name=new_profile.full_name,
             phone=new_profile.phone,
@@ -111,13 +111,13 @@ def login(req: UserLoginRequest, db: Session = Depends(get_db)):
             detail="Invalid email or password."
         )
 
-    token = create_access_token(user_id=profile.id, email=profile.email, role=profile.role)
+    token = create_access_token(user_id=str(profile.id), email=profile.email, role=profile.role)
 
     return AuthTokenResponse(
         access_token=token,
         token_type="bearer",
         user=ProfileResponse(
-            id=profile.id,
+            id=str(profile.id),
             email=profile.email,
             full_name=profile.full_name,
             phone=profile.phone,
@@ -131,7 +131,7 @@ def login(req: UserLoginRequest, db: Session = Depends(get_db)):
 def get_me(user: ProfileModel = Depends(get_current_user)):
     """Returns profile for currently authenticated user."""
     return ProfileResponse(
-        id=user.id,
+        id=str(user.id),
         email=user.email,
         full_name=user.full_name,
         phone=user.phone,

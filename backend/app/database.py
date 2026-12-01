@@ -7,10 +7,33 @@ Run 2 Update: Includes AIComparisonModel and SettlementModel relationships.
 from datetime import datetime, timezone
 import uuid
 from sqlalchemy import (
-    create_engine, Column, String, Integer, Float, DateTime, Boolean, ForeignKey, Text, JSON, text
+    create_engine, Column, String, Integer, Float, DateTime, Boolean, ForeignKey, Text, JSON, text, TypeDecorator
 )
+from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import declarative_base, sessionmaker, relationship
 from app.config import settings
+
+
+class UUIDStr(TypeDecorator):
+    """
+    Dialect-aware UUID type:
+    - Uses native PostgreSQL UUID(as_uuid=False) on Postgres (Supabase schema.sql compatibility)
+    - Uses VARCHAR/String on SQLite (local zero-config dev/test)
+    Always accepts and returns Python str so PyJWT, Pydantic v2, and JSON serialization never receive uuid.UUID objects.
+    """
+    impl = String
+    cache_ok = True
+
+    def load_dialect_impl(self, dialect):
+        if dialect.name == "postgresql":
+            return dialect.type_descriptor(PG_UUID(as_uuid=False))
+        return dialect.type_descriptor(String())
+
+    def process_bind_param(self, value, dialect):
+        return str(value) if value is not None else None
+
+    def process_result_value(self, value, dialect):
+        return str(value) if value is not None else None
 
 # If using PostgreSQL with Supabase, ensure connect_args suitable for psycopg2 + SSL
 if settings.DATABASE_URL.startswith("sqlite"):
@@ -39,7 +62,7 @@ def utcnow():
 class ProfileModel(Base):
     __tablename__ = "profiles"
 
-    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    id = Column(UUIDStr(), primary_key=True, default=lambda: str(uuid.uuid4()))
     email = Column(String, unique=True, nullable=False, index=True)
     password_hash = Column(String, nullable=True)  # Salted PBKDF2-SHA256
     full_name = Column(String, nullable=True)
@@ -53,7 +76,7 @@ class ProfileModel(Base):
 class EmailOtpModel(Base):
     __tablename__ = "email_otps"
 
-    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    id = Column(UUIDStr(), primary_key=True, default=lambda: str(uuid.uuid4()))
     email = Column(String, nullable=False, index=True)
     otp_hash = Column(String, nullable=False)
     purpose = Column(String, default="registration", nullable=False)
@@ -66,8 +89,8 @@ class EmailOtpModel(Base):
 class PropertyModel(Base):
     __tablename__ = "properties"
 
-    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    landlord_id = Column(String, ForeignKey("profiles.id"), nullable=False)
+    id = Column(UUIDStr(), primary_key=True, default=lambda: str(uuid.uuid4()))
+    landlord_id = Column(UUIDStr(), ForeignKey("profiles.id"), nullable=False)
     title = Column(String, nullable=False)
     address = Column(String, nullable=False)
     city = Column(String, nullable=False)
@@ -84,9 +107,9 @@ class PropertyModel(Base):
 class PropertyMemberModel(Base):
     __tablename__ = "property_members"
 
-    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    property_id = Column(String, ForeignKey("properties.id"), nullable=False, index=True)
-    user_id = Column(String, ForeignKey("profiles.id"), nullable=False, index=True)
+    id = Column(UUIDStr(), primary_key=True, default=lambda: str(uuid.uuid4()))
+    property_id = Column(UUIDStr(), ForeignKey("properties.id"), nullable=False, index=True)
+    user_id = Column(UUIDStr(), ForeignKey("profiles.id"), nullable=False, index=True)
     role = Column(String, nullable=False)  # 'tenant' or 'landlord'
     joined_at = Column(DateTime, default=utcnow, nullable=False)
 
@@ -97,15 +120,15 @@ class PropertyMemberModel(Base):
 class InspectionModel(Base):
     __tablename__ = "inspections"
 
-    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    property_id = Column(String, ForeignKey("properties.id"), nullable=False, index=True)
+    id = Column(UUIDStr(), primary_key=True, default=lambda: str(uuid.uuid4()))
+    property_id = Column(UUIDStr(), ForeignKey("properties.id"), nullable=False, index=True)
     type = Column(String, default="move_in", nullable=False)  # move_in, move_out
     status = Column(String, default="draft", nullable=False)  # draft, pending_approval, locked, disputed
     dispute_reason = Column(Text, nullable=True)
     schema_version = Column(Integer, default=1, nullable=False)
     locked_hash = Column(String, nullable=True)
     locked_at = Column(DateTime, nullable=True)
-    created_by = Column(String, ForeignKey("profiles.id"), nullable=False)
+    created_by = Column(UUIDStr(), ForeignKey("profiles.id"), nullable=False)
     created_at = Column(DateTime, default=utcnow, nullable=False)
     updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
 
@@ -119,8 +142,8 @@ class InspectionModel(Base):
 class RoomModel(Base):
     __tablename__ = "rooms"
 
-    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    inspection_id = Column(String, ForeignKey("inspections.id"), nullable=False, index=True)
+    id = Column(UUIDStr(), primary_key=True, default=lambda: str(uuid.uuid4()))
+    inspection_id = Column(UUIDStr(), ForeignKey("inspections.id"), nullable=False, index=True)
     name = Column(String, nullable=False)
     room_order = Column(Integer, default=0, nullable=False)
     created_at = Column(DateTime, default=utcnow, nullable=False)
@@ -132,8 +155,8 @@ class RoomModel(Base):
 class RoomItemModel(Base):
     __tablename__ = "room_items"
 
-    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    room_id = Column(String, ForeignKey("rooms.id"), nullable=False, index=True)
+    id = Column(UUIDStr(), primary_key=True, default=lambda: str(uuid.uuid4()))
+    room_id = Column(UUIDStr(), ForeignKey("rooms.id"), nullable=False, index=True)
     name = Column(String, nullable=False)
     condition = Column(String, default="clean_functional", nullable=False)
     notes = Column(Text, default="", nullable=False)
@@ -148,16 +171,16 @@ class RoomItemModel(Base):
 class PhotoModel(Base):
     __tablename__ = "photos"
 
-    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    inspection_id = Column(String, ForeignKey("inspections.id"), nullable=False, index=True)
-    room_id = Column(String, ForeignKey("rooms.id"), nullable=True, index=True)
-    item_id = Column(String, ForeignKey("room_items.id"), nullable=True, index=True)
+    id = Column(UUIDStr(), primary_key=True, default=lambda: str(uuid.uuid4()))
+    inspection_id = Column(UUIDStr(), ForeignKey("inspections.id"), nullable=False, index=True)
+    room_id = Column(UUIDStr(), ForeignKey("rooms.id"), nullable=True, index=True)
+    item_id = Column(UUIDStr(), ForeignKey("room_items.id"), nullable=True, index=True)
     storage_path = Column(String, nullable=False)
     file_name = Column(String, nullable=False)
     file_size = Column(Integer, nullable=False)
     mime_type = Column(String, nullable=False)
     sha256_hash = Column(String, nullable=False)
-    uploaded_by = Column(String, ForeignKey("profiles.id"), nullable=False)
+    uploaded_by = Column(UUIDStr(), ForeignKey("profiles.id"), nullable=False)
     created_at = Column(DateTime, default=utcnow, nullable=False)
 
     item = relationship("RoomItemModel", back_populates="photos")
@@ -166,9 +189,9 @@ class PhotoModel(Base):
 class ApprovalModel(Base):
     __tablename__ = "approvals"
 
-    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    inspection_id = Column(String, ForeignKey("inspections.id"), nullable=False, index=True)
-    user_id = Column(String, ForeignKey("profiles.id"), nullable=False, index=True)
+    id = Column(UUIDStr(), primary_key=True, default=lambda: str(uuid.uuid4()))
+    inspection_id = Column(UUIDStr(), ForeignKey("inspections.id"), nullable=False, index=True)
+    user_id = Column(UUIDStr(), ForeignKey("profiles.id"), nullable=False, index=True)
     role = Column(String, nullable=False)  # 'tenant' or 'landlord'
     decision = Column(String, nullable=False)  # 'approved' or 'rejected'
     comments = Column(Text, nullable=True)
@@ -180,15 +203,15 @@ class ApprovalModel(Base):
 class AmendmentModel(Base):
     __tablename__ = "amendments"
 
-    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    inspection_id = Column(String, ForeignKey("inspections.id"), nullable=False, index=True)
-    author_id = Column(String, ForeignKey("profiles.id"), nullable=False)
+    id = Column(UUIDStr(), primary_key=True, default=lambda: str(uuid.uuid4()))
+    inspection_id = Column(UUIDStr(), ForeignKey("inspections.id"), nullable=False, index=True)
+    author_id = Column(UUIDStr(), ForeignKey("profiles.id"), nullable=False)
     author_role = Column(String, nullable=False)
     reason = Column(Text, nullable=False)
     changed_fields = Column(JSON, nullable=False)
     prev_hash = Column(String, nullable=False)
     amendment_hash = Column(String, nullable=False)
-    acknowledged_by = Column(String, ForeignKey("profiles.id"), nullable=True)
+    acknowledged_by = Column(UUIDStr(), ForeignKey("profiles.id"), nullable=True)
     acknowledged_at = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=utcnow, nullable=False)
 
@@ -198,10 +221,10 @@ class AmendmentModel(Base):
 class SettlementModel(Base):
     __tablename__ = "settlements"
 
-    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    property_id = Column(String, ForeignKey("properties.id"), nullable=False, index=True)
-    move_in_inspection_id = Column(String, ForeignKey("inspections.id"), nullable=False, index=True)
-    move_out_inspection_id = Column(String, ForeignKey("inspections.id"), nullable=True, index=True)
+    id = Column(UUIDStr(), primary_key=True, default=lambda: str(uuid.uuid4()))
+    property_id = Column(UUIDStr(), ForeignKey("properties.id"), nullable=False, index=True)
+    move_in_inspection_id = Column(UUIDStr(), ForeignKey("inspections.id"), nullable=False, index=True)
+    move_out_inspection_id = Column(UUIDStr(), ForeignKey("inspections.id"), nullable=True, index=True)
     original_deposit = Column(Float, default=0.0, nullable=False)
     proposed_deductions = Column(JSON, default=list, nullable=False)
     total_deductions = Column(Float, default=0.0, nullable=False)
@@ -216,10 +239,10 @@ class SettlementModel(Base):
 class AIComparisonModel(Base):
     __tablename__ = "ai_comparisons"
 
-    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    inspection_id = Column(String, ForeignKey("inspections.id"), nullable=False, index=True)
-    move_in_item_id = Column(String, nullable=True)
-    move_out_item_id = Column(String, nullable=True)
+    id = Column(UUIDStr(), primary_key=True, default=lambda: str(uuid.uuid4()))
+    inspection_id = Column(UUIDStr(), ForeignKey("inspections.id"), nullable=False, index=True)
+    move_in_item_id = Column(UUIDStr(), nullable=True)
+    move_out_item_id = Column(UUIDStr(), nullable=True)
     item_name = Column(String, nullable=False)
     room_name = Column(String, nullable=False)
     change_type = Column(String, default="unclear", nullable=False)  # none, normal_wear, possible_damage, unclear
