@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { api } from "../api/client";
 import DisclaimerBanner from "../components/DisclaimerBanner";
+import { toast } from "../utils/toast";
 
 export default function ComparisonPage({ propertyId, moveOutInspectionId, onNavigate, theme = "night" }) {
   const [loading, setLoading] = useState(true);
@@ -63,7 +64,7 @@ export default function ComparisonPage({ propertyId, moveOutInspectionId, onNavi
       const res = await api.runComparison(moveOutInspection.id);
       setComparisons(res.results || []);
     } catch (err) {
-      alert(err.message || "Failed to run AI comparison.");
+      toast.error(err.message || "Failed to run AI comparison.");
     } finally {
       setRunningAI(false);
     }
@@ -216,7 +217,7 @@ export default function ComparisonPage({ propertyId, moveOutInspectionId, onNavi
             onClick={() => onNavigate("settlement", { propertyId })}
             className={`text-xs font-semibold px-4 py-2.5 rounded-xl border transition cursor-pointer ${
               isDay
-                ? "bg-stone-100 hover:bg-stone-200 text-stone-900 border-stone-300 shadow-xs"
+                ? "bg-stone-100 hover:bg-stone-200 text-stone-900 border-stone-300 shadow-sm"
                 : "bg-slate-900/60 hover:bg-slate-800 text-white border-white/[0.08] hover:border-white/[0.15] backdrop-blur-sm"
             }`}
           >
@@ -228,7 +229,7 @@ export default function ComparisonPage({ propertyId, moveOutInspectionId, onNavi
       {/* Advisory Notice */}
       <div className={`rounded-xl p-3.5 text-[11px] flex items-center justify-between border ${
         isDay
-          ? "bg-white/90 border-[#E2D9C8] text-stone-700 shadow-xs"
+          ? "bg-white/90 border-[#E2D9C8] text-stone-700 shadow-sm"
           : "bg-slate-900/40 backdrop-blur-xl border-white/[0.08] text-slate-400"
       }`}>
         <span className="flex items-center gap-2">

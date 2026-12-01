@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { api } from "../api/client";
 import DisclaimerBanner from "../components/DisclaimerBanner";
+import { toast } from "../utils/toast";
 
 export default function SettlementPage({ propertyId, onNavigate, theme = "night" }) {
   const [property, setProperty] = useState(null);
@@ -23,7 +24,9 @@ export default function SettlementPage({ propertyId, onNavigate, theme = "night"
     async function loadData() {
       try {
         setLoading(true);
-        if (!propertyId) return;
+        if (!propertyId) {
+          return;
+        }
 
         const prop = await api.getProperty(propertyId);
         setProperty(prop);
@@ -96,9 +99,9 @@ export default function SettlementPage({ propertyId, onNavigate, theme = "night"
         status: statusOverride || settlement?.status || "draft",
       });
       setSettlement(res);
-      alert("Settlement updated successfully!");
+      toast.success("Settlement updated successfully!");
     } catch (err) {
-      alert(err.message || "Failed to update settlement.");
+      toast.error(err.message || "Failed to update settlement.");
     } finally {
       setSaving(false);
     }
@@ -114,6 +117,35 @@ export default function SettlementPage({ propertyId, onNavigate, theme = "night"
           isDay ? "border-emerald-700" : "border-emerald-500"
         }`}></div>
         <p className="font-medium">Loading deposit settlement ledger...</p>
+      </div>
+    );
+  }
+
+  if (!propertyId) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-12 text-center relative z-10">
+        <div className={`rounded-2xl p-8 border ${
+          isDay
+            ? "bg-white/95 border-[#E2D9C8] text-stone-900 shadow-md"
+            : "bg-slate-900/80 border-white/[0.08] text-slate-300 backdrop-blur-xl"
+        }`}>
+          <h3 className={`text-base font-bold mb-2 ${isDay ? "text-stone-950" : "text-white"}`}>
+            No Property Selected
+          </h3>
+          <p className={`text-xs mb-6 ${isDay ? "text-stone-600" : "text-slate-400"}`}>
+            Select a property from your dashboard to review or finalize its deposit settlement ledger.
+          </p>
+          <button
+            onClick={() => onNavigate("dashboard")}
+            className={`text-xs font-bold px-4 py-2.5 rounded-xl transition cursor-pointer shadow-sm ${
+              isDay
+                ? "bg-emerald-700 hover:bg-emerald-800 text-white"
+                : "bg-emerald-500 hover:bg-emerald-400 text-slate-950"
+            }`}
+          >
+            &larr; Back to Dashboard
+          </button>
+        </div>
       </div>
     );
   }
@@ -163,7 +195,7 @@ export default function SettlementPage({ propertyId, onNavigate, theme = "night"
                 setDownloadingPdf(true);
                 await api.downloadSettlementPdf(propertyId);
               } catch (err) {
-                alert("Failed to export PDF: " + err.message);
+                toast.error("Failed to export PDF: " + err.message);
               } finally {
                 setDownloadingPdf(false);
               }
@@ -403,7 +435,7 @@ export default function SettlementPage({ propertyId, onNavigate, theme = "night"
 
             <button
               type="submit"
-              className={`text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer shadow-xs self-start sm:self-auto ${
+              className={`text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer shadow-sm self-start sm:self-auto ${
                 isDay
                   ? "bg-stone-900 hover:bg-stone-800 text-white"
                   : "bg-slate-800 hover:bg-slate-700 text-white border border-white/[0.08] hover:border-white/[0.15]"
@@ -448,7 +480,7 @@ export default function SettlementPage({ propertyId, onNavigate, theme = "night"
             disabled={saving}
             className={`text-xs font-semibold px-4 py-2.5 rounded-xl border transition cursor-pointer ${
               isDay
-                ? "bg-stone-100 hover:bg-stone-200 text-stone-900 border-stone-300 shadow-xs"
+                ? "bg-stone-100 hover:bg-stone-200 text-stone-900 border-stone-300 shadow-sm"
                 : "bg-slate-900/60 hover:bg-slate-800 text-slate-200 border-white/[0.08] hover:border-white/[0.15] backdrop-blur-sm"
             }`}
           >

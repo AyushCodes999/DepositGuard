@@ -202,7 +202,7 @@ export default function RefreshSplashLoader({
           : "opacity-100 scale-100"
       }`}
       style={{
-        backgroundColor: isDark ? "#020617" : "#FAF8F5",
+        backgroundColor: isDark ? "#070B11" : "#FAF8F5",
       }}
     >
       {/* Subtle ambient background architectural wash */}

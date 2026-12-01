@@ -173,7 +173,7 @@ export default function GuardBotWidget({ theme: propTheme }) {
           >
             <div className="flex items-center space-x-2.5">
               <div
-                className={`w-9 h-9 rounded-xl flex items-center justify-center border shadow-xs transition-colors ${isDay
+                className={`w-9 h-9 rounded-xl flex items-center justify-center border shadow-sm transition-colors ${isDay
                   ? "bg-emerald-50 border-emerald-200/90 text-emerald-800"
                   : "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
                   }`}
@@ -214,7 +214,7 @@ export default function GuardBotWidget({ theme: propTheme }) {
             <div className="flex items-center gap-2">
               <span
                 className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${isDay
-                  ? "bg-emerald-50 text-emerald-950 border-emerald-200/90 shadow-xs"
+                  ? "bg-emerald-50 text-emerald-950 border-emerald-200/90 shadow-sm"
                   : "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
                   }`}
               >
@@ -224,7 +224,7 @@ export default function GuardBotWidget({ theme: propTheme }) {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 className={`w-7 h-7 rounded-full flex items-center justify-center border transition cursor-pointer ${isDay
-                  ? "bg-stone-100 hover:bg-stone-200 text-stone-600 hover:text-stone-900 border-stone-300/80 shadow-xs"
+                  ? "bg-stone-100 hover:bg-stone-200 text-stone-600 hover:text-stone-900 border-stone-300/80 shadow-sm"
                   : "bg-white/[0.06] hover:bg-white/[0.12] text-slate-400 hover:text-white border-white/[0.08]"
                   }`}
                 aria-label="Close GuardBot window"
@@ -237,7 +237,7 @@ export default function GuardBotWidget({ theme: propTheme }) {
           {/* Neutral Statutory Notice Bar */}
           <div
             className={`text-[11px] rounded-xl px-3 py-1.5 mb-2.5 flex items-center justify-between transition-colors border ${isDay
-              ? "bg-[#FDFBF7] border-[#E9E2D5] text-stone-700 shadow-xs"
+              ? "bg-[#FDFBF7] border-[#E9E2D5] text-stone-700 shadow-sm"
               : "bg-white/[0.03] border-white/[0.08] text-slate-300"
               }`}
           >
@@ -297,7 +297,7 @@ export default function GuardBotWidget({ theme: propTheme }) {
               <div className="flex justify-start">
                 <div
                   className={`rounded-2xl px-4 py-3 text-xs flex items-center space-x-2.5 border transition-colors ${isDay
-                    ? "bg-[#FCFAF7] border-[#E2DBD0] text-stone-700 shadow-xs"
+                    ? "bg-[#FCFAF7] border-[#E2DBD0] text-stone-700 shadow-sm"
                     : "bg-slate-900/90 border-white/[0.08] text-slate-300"
                     }`}
                 >
@@ -343,7 +343,7 @@ export default function GuardBotWidget({ theme: propTheme }) {
                     type="button"
                     onClick={handleRetry}
                     disabled={loading}
-                    className="text-[11px] font-bold bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-lg transition disabled:opacity-50 cursor-pointer shadow-xs flex items-center gap-1"
+                    className="text-[11px] font-bold bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-lg transition disabled:opacity-50 cursor-pointer shadow-sm flex items-center gap-1"
                   >
                     <RefreshCw className="w-3 h-3" />
                     <span>Retry Prompt</span>
@@ -375,7 +375,7 @@ export default function GuardBotWidget({ theme: propTheme }) {
                     disabled={loading}
                     onClick={() => handleSend(s)}
                     className={`text-[11px] font-medium px-3 py-1.5 rounded-xl border transition-all duration-200 text-left flex items-center gap-2 group disabled:opacity-50 cursor-pointer ${isDay
-                      ? "bg-white hover:bg-[#F3EFE6] text-stone-800 border-[#DDD5C7] hover:border-emerald-700/60 shadow-xs hover:shadow-sm"
+                      ? "bg-white hover:bg-[#F3EFE6] text-stone-800 border-[#DDD5C7] hover:border-emerald-700/60 shadow-sm hover:shadow-sm"
                       : "bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border-white/[0.08] hover:border-emerald-400/40"
                       }`}
                   >
@@ -439,7 +439,7 @@ export default function GuardBotWidget({ theme: propTheme }) {
           aria-label="Open GuardBot AI Assistant"
         >
           <div
-            className={`w-7 h-7 rounded-lg flex items-center justify-center border shadow-xs transition-colors ${isDay
+            className={`w-7 h-7 rounded-lg flex items-center justify-center border shadow-sm transition-colors ${isDay
               ? "bg-emerald-50 border-emerald-200 text-emerald-800"
               : "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
               }`}

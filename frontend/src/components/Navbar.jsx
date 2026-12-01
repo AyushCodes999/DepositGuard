@@ -18,7 +18,7 @@ export default function Navbar({ onNavigate, currentPage, theme = "night", onTog
       ? "bg-[#FAF7F2]/90 border-[#E7E1D7] text-stone-900 shadow-sm"
       : "bg-slate-950/70 border-white/[0.08] text-white shadow-[0_4px_30px_rgba(0,0,0,0.3)]"
       }`}>
-      <div className="w-full px-6 sm:px-10 md:px-12 lg:px-16 xl:px-20 h-20 sm:h-22 flex items-center justify-between">
+      <div className="w-full px-6 sm:px-10 md:px-12 lg:px-16 xl:px-20 h-20 sm:h-20 flex items-center justify-between">
         {/* Brand + Optional Interactive Reveal Replay */}
         <div className="flex items-center space-x-2 sm:space-x-3">
           <div
@@ -31,7 +31,7 @@ export default function Navbar({ onNavigate, currentPage, theme = "night", onTog
               <BrandLogo variant="icon" className="h-11 w-11" />
             </div>
             <div className="hidden sm:block">
-              <BrandLogo variant={isDay ? "light" : "dark"} className="h-13 sm:h-15 md:h-16" />
+              <BrandLogo variant={isDay ? "light" : "dark"} className="h-12 sm:h-14 md:h-16" />
             </div>
           </div>
 

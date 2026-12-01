@@ -8,6 +8,7 @@
 const rawBase = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 const cleanBase = rawBase.replace(/\/+$/, "");
 const API_BASE_URL = cleanBase.endsWith("/api") ? cleanBase : `${cleanBase}/api`;
+const API_ORIGIN = API_BASE_URL.replace(/\/api$/, "");
 
 function getHeaders() {
   const token = localStorage.getItem("depositguard_token");
@@ -192,5 +193,20 @@ export const api = {
       `${API_BASE_URL}/settlements/${propertyId}/export-pdf`,
       `DepositGuard_Settlement_${propertyId.slice(0, 8)}.pdf`
     );
+  },
+
+  resolvePhotoUrl: (photo) => {
+    if (!photo) return "";
+    const viewUrl = photo.view_url;
+    if (viewUrl && (viewUrl.startsWith("http://") || viewUrl.startsWith("https://"))) {
+      return viewUrl;
+    }
+    if (viewUrl && viewUrl.startsWith("/")) {
+      return `${API_ORIGIN}${viewUrl}`;
+    }
+    if (photo.storage_path) {
+      return `${API_BASE_URL}/photos/view/${photo.storage_path}`;
+    }
+    return "";
   }
 };

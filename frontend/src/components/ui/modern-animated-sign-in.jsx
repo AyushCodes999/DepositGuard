@@ -373,7 +373,7 @@ const AnimatedForm = memo(function AnimatedForm({
             width='100%'
           >
             <button
-              className='g-button group/btn bg-white dark:bg-stone-900/60 w-full rounded-xl border border-stone-300/80 dark:border-stone-700 h-11 font-semibold text-xs text-stone-800 dark:text-stone-200 outline-none hover:bg-stone-50 dark:hover:bg-stone-800 transition cursor-pointer shadow-xs'
+              className='g-button group/btn bg-white dark:bg-stone-900/60 w-full rounded-xl border border-stone-300/80 dark:border-stone-700 h-11 font-semibold text-xs text-stone-800 dark:text-stone-200 outline-none hover:bg-stone-50 dark:hover:bg-stone-800 transition cursor-pointer shadow-sm'
               type='button'
               onClick={onGoogleLogin ?? (() => console.log('Google login clicked'))}
             >

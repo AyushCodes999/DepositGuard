@@ -5,6 +5,7 @@ import DisclaimerBanner from "../components/DisclaimerBanner";
 import HashBadge from "../components/HashBadge";
 import AmendmentModal from "../components/AmendmentModal";
 import { CONDITION_LABELS } from "../data/defaultChecklist";
+import { toast } from "../utils/toast";
 
 export default function InspectionDetailPage({ inspectionId, onNavigate, theme = "night" }) {
   const { user } = useAuth();
@@ -95,7 +96,7 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
       setEditingItemId(null);
       await fetchInspection();
     } catch (err) {
-      alert(err.message || "Failed to save item.");
+      toast.error(err.message || "Failed to save item.");
     } finally {
       setSavingItem(false);
     }
@@ -107,7 +108,7 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
 
     for (const file of files) {
       if (file.size > 8 * 1024 * 1024) {
-        alert(`File "${file.name}" exceeds maximum allowed size of 8MB.`);
+        toast.error(`File "${file.name}" exceeds maximum allowed size of 8MB.`);
         return;
       }
     }
@@ -119,8 +120,9 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
         await api.uploadPhoto(inspection.id, itemId, files[i]);
       }
       await fetchInspection();
+      toast.success(files.length > 1 ? `${files.length} photos uploaded and SHA-256 hashed.` : "Photo uploaded and SHA-256 hashed.");
     } catch (err) {
-      alert(err.message || "Failed to upload photo(s).");
+      toast.error(err.message || "Failed to upload photo(s).");
     } finally {
       setUploadingItemId(null);
       setUploadProgress(null);
@@ -136,8 +138,9 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
     try {
       await api.requestApproval(inspection.id);
       await fetchInspection();
+      toast.success("Dual-confirmation approval requested.");
     } catch (err) {
-      alert(err.message || "Failed to request approval.");
+      toast.error(err.message || "Failed to request approval.");
     }
   };
 
@@ -146,8 +149,9 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
     try {
       await api.submitApproval(inspection.id, "approved", "Approved move-in inspection record.");
       await fetchInspection();
+      toast.success("Inspection approved.");
     } catch (err) {
-      alert(err.message || "Failed to submit approval.");
+      toast.error(err.message || "Failed to submit approval.");
     } finally {
       setProcessingApproval(false);
     }
@@ -163,8 +167,9 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
       setShowRejectModal(false);
       setRejectReason("");
       await fetchInspection();
+      toast.info("Rejection feedback sent to the other party.");
     } catch (err) {
-      alert(err.message || "Failed to reject inspection.");
+      toast.error(err.message || "Failed to reject inspection.");
     } finally {
       setProcessingApproval(false);
     }
@@ -176,8 +181,9 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
       await api.createAmendment(inspection.id, reason, changedFields);
       setShowAmendmentModal(false);
       await fetchInspection();
+      toast.success("Amendment appended to ledger.");
     } catch (err) {
-      alert(err.message || "Failed to create amendment.");
+      toast.error(err.message || "Failed to create amendment.");
     } finally {
       setSubmittingAmendment(false);
     }
@@ -187,8 +193,9 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
     try {
       await api.acknowledgeAmendment(amendmentId);
       await fetchInspection();
+      toast.success("Amendment acknowledged.");
     } catch (err) {
-      alert(err.message || "Failed to acknowledge amendment.");
+      toast.error(err.message || "Failed to acknowledge amendment.");
     }
   };
 
@@ -296,7 +303,7 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
                   setDownloadingPdf(true);
                   await api.downloadInspectionPdf(inspection.id);
                 } catch (err) {
-                  alert("Failed to export PDF: " + err.message);
+                  toast.error("Failed to export PDF: " + err.message);
                 } finally {
                   setDownloadingPdf(false);
                 }
@@ -358,7 +365,7 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <div className={`flex items-center space-x-2 px-3 py-1.5 rounded-xl border transition ${
             isDay
-              ? "bg-stone-50 border-stone-200 text-stone-800 shadow-xs"
+              ? "bg-stone-50 border-stone-200 text-stone-800 shadow-sm"
               : "bg-slate-950/60 border-white/[0.08] text-slate-300 backdrop-blur-sm"
           }`}>
             <span className={isDay ? "text-stone-600 font-medium" : "text-slate-400"}>Tenant:</span>
@@ -373,7 +380,7 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
 
           <div className={`flex items-center space-x-2 px-3 py-1.5 rounded-xl border transition ${
             isDay
-              ? "bg-stone-50 border-stone-200 text-stone-800 shadow-xs"
+              ? "bg-stone-50 border-stone-200 text-stone-800 shadow-sm"
               : "bg-slate-950/60 border-white/[0.08] text-slate-300 backdrop-blur-sm"
           }`}>
             <span className={isDay ? "text-stone-600 font-medium" : "text-slate-400"}>Landlord:</span>
@@ -434,7 +441,7 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
               onClick={() => onNavigate("comparison", { propertyId: inspection.property_id })}
               className={`text-xs font-semibold px-3.5 py-2 rounded-xl border transition cursor-pointer ${
                 isDay
-                  ? "bg-stone-100 hover:bg-stone-200 text-emerald-900 font-bold border-stone-300 shadow-xs"
+                  ? "bg-stone-100 hover:bg-stone-200 text-emerald-900 font-bold border-stone-300 shadow-sm"
                   : "bg-slate-800 hover:bg-slate-700 text-emerald-400 border-slate-700"
               }`}
             >
@@ -445,7 +452,7 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
               onClick={() => setShowAmendmentModal(true)}
               className={`text-xs font-semibold px-3.5 py-2 rounded-xl border transition cursor-pointer ${
                 isDay
-                  ? "bg-stone-100 hover:bg-stone-200 text-emerald-900 font-bold border-stone-300 shadow-xs"
+                  ? "bg-stone-100 hover:bg-stone-200 text-emerald-900 font-bold border-stone-300 shadow-sm"
                   : "bg-slate-800 hover:bg-slate-700 text-emerald-400 border-slate-700"
               }`}
             >
@@ -527,7 +534,7 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
       )}
 
       {/* Smart Photographic Evidence Guidance Banner */}
-      <div className={`rounded-2xl p-4 transition-all duration-300 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs ${
+      <div className={`rounded-2xl p-4 transition-all duration-300 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm ${
         isDay
           ? "bg-[#FBF9F4] border-[#E8DFD1] text-stone-900"
           : "bg-emerald-950/20 border-emerald-500/25 text-emerald-100"
@@ -585,7 +592,7 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
                     ? "bg-emerald-700 text-white border-emerald-700 shadow-sm shadow-emerald-900/20"
                     : "bg-emerald-500/15 text-emerald-300 border-emerald-500/50 shadow-sm shadow-emerald-500/20 backdrop-blur-md"
                   : isDay
-                  ? "bg-white/85 text-stone-700 border-[#E2D9C8] hover:bg-white hover:text-stone-950 hover:border-stone-400 shadow-xs"
+                  ? "bg-white/85 text-stone-700 border-[#E2D9C8] hover:bg-white hover:text-stone-950 hover:border-stone-400 shadow-sm"
                   : "bg-slate-900/30 text-slate-400 border-white/[0.05] hover:border-white/[0.15] hover:text-white backdrop-blur-sm"
               }`}
             >
@@ -817,13 +824,14 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
                           }`}
                         >
                           <img
-                            src={photo.view_url || `/api/photos/view/${photo.storage_path}`}
+                            src={api.resolvePhotoUrl(photo)}
                             alt={photo.file_name}
                             className={`w-full h-24 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300 ${
                               isDay ? "bg-stone-200" : "bg-slate-900"
                             }`}
                             onError={(e) => {
-                              e.target.style.display = "none";
+                              e.currentTarget.alt = "Photo unavailable";
+                              e.currentTarget.classList.add("opacity-40");
                             }}
                           />
                           <p className={`text-[10px] truncate mt-1.5 ${isDay ? "text-stone-800 font-medium" : "text-slate-300"}`}>
@@ -910,7 +918,7 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
                       isDay
                         ? isDefect
                           ? "bg-amber-50/20 border-amber-300/80 text-stone-900 shadow-sm"
-                          : "bg-white/95 border-[#E2D9C8] text-stone-900 shadow-xs hover:border-stone-400/80"
+                          : "bg-white/95 border-[#E2D9C8] text-stone-900 shadow-sm hover:border-stone-400/80"
                         : isDefect
                         ? "bg-amber-950/15 border-amber-500/30 shadow-lg text-white"
                         : "bg-slate-900/40 border-white/[0.08] hover:border-emerald-500/25 shadow-lg shadow-black/20 text-white"
@@ -1151,13 +1159,14 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
                                 }`}
                               >
                                 <img
-                                  src={photo.view_url || `/api/photos/view/${photo.storage_path}`}
+                                  src={api.resolvePhotoUrl(photo)}
                                   alt={photo.file_name}
                                   className={`w-full h-20 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300 ${
                                     isDay ? "bg-stone-200" : "bg-slate-900"
                                   }`}
                                   onError={(e) => {
-                                    e.target.style.display = "none";
+                                    e.currentTarget.alt = "Photo unavailable";
+                                    e.currentTarget.classList.add("opacity-40");
                                   }}
                                 />
                                 <p className={`text-[10px] truncate mt-1.5 ${isDay ? "text-stone-800 font-medium" : "text-slate-300"}`}>
@@ -1229,7 +1238,7 @@ export default function InspectionDetailPage({ inspectionId, onNavigate, theme =
                       onClick={() => handleAcknowledgeAmendment(am.id)}
                       className={`text-[11px] font-semibold px-2.5 py-1 rounded transition cursor-pointer ${
                         isDay
-                          ? "bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs"
+                          ? "bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm"
                           : "bg-emerald-600 hover:bg-emerald-500 text-slate-950"
                       }`}
                     >

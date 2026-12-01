@@ -12,8 +12,6 @@ import {
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowUp02Icon } from '@hugeicons/core-free-icons';
 
-import './SlingButton.css';
-
 const GAP = 4;
 const SLOP = { fine: 4, coarse: 8 };
 const FINGER_MAX = 3000;

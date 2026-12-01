@@ -29,7 +29,7 @@ export default function BrandLogo({
   // Default generous sizes for prominent visibility & commanding presence
   const defaultSizeClass = isIcon
     ? "h-10 w-10 sm:h-12 sm:w-12"
-    : "h-14 sm:h-16 md:h-18 w-auto";
+    : "h-12 sm:h-14 md:h-16 w-auto";
 
   const sizeClass = className || defaultSizeClass;
 

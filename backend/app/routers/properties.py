@@ -118,21 +118,28 @@ def list_properties(
 
 @router.get("/explore")
 def get_explore_properties(db: Session = Depends(get_db)):
-    """Public explore endpoint returning all listed properties with landlord info for exploration."""
+    """Public explore endpoint returning non-sensitive property showcase fields."""
     properties = db.query(PropertyModel).order_by(PropertyModel.created_at.desc()).all()
     results = []
     for prop in properties:
         landlord = db.query(ProfileModel).filter(ProfileModel.id == prop.landlord_id).first()
+        has_tenant = (
+            db.query(PropertyMemberModel)
+            .filter(
+                PropertyMemberModel.property_id == prop.id,
+                PropertyMemberModel.role == "tenant",
+            )
+            .first()
+            is not None
+        )
         results.append({
             "id": prop.id,
             "title": prop.title,
             "address": prop.address,
             "city": prop.city,
             "property_type": prop.property_type,
-            "invite_code": prop.invite_code,
+            "is_occupied": has_tenant,
             "landlord_name": landlord.full_name if landlord and landlord.full_name else "Verified Landlord",
-            "landlord_email": landlord.email if landlord and landlord.email else None,
-            "landlord_phone": landlord.phone if landlord and hasattr(landlord, "phone") and landlord.phone else None,
             "created_at": prop.created_at.isoformat() if prop.created_at else None
         })
     return results
@@ -172,12 +179,18 @@ def join_property_by_invite(
             updated_at=prop.updated_at
         )
 
-    # Enforce strictly 1 tenant per property
+    # Enforce strictly 1 tenant per property and restrict invite joins to tenant accounts
+    if user.role != "tenant":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only tenant accounts can join a property using an invite code."
+        )
+
     existing_tenant = db.query(PropertyMemberModel).filter(
         PropertyMemberModel.property_id == prop.id,
         PropertyMemberModel.role == "tenant"
     ).first()
-    if existing_tenant and user.role == "tenant":
+    if existing_tenant:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="This property already has an active tenant assigned."

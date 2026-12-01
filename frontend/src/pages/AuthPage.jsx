@@ -51,6 +51,10 @@ export default function AuthPage({
   }, [initialMode]);
 
   useEffect(() => {
+    setRole(initialRole);
+  }, [initialRole]);
+
+  useEffect(() => {
     if (user) {
       onNavigate("dashboard");
     }
@@ -73,12 +77,6 @@ export default function AuthPage({
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleDemoFill = () => {
-    setEmail("thewayitgoes123456789@gmail.com");
-    setPassword("password123");
-    setError("");
   };
 
   // DepositGuard Tenancy & Trust Icons orbiting the central brand lockup (Rich Heritage Palette, 100% Non-Neon)
@@ -226,7 +224,7 @@ export default function AuthPage({
               >
                 <BrandLogo
                   variant={isDay ? "light" : "dark"}
-                  className="h-16 sm:h-18 w-auto"
+                  className="h-14 sm:h-16 w-auto"
                 />
                 <div className="mt-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-600/20 text-amber-900 dark:text-amber-300 text-[10px] font-bold tracking-wider uppercase font-mono">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -272,7 +270,7 @@ export default function AuthPage({
             <div className="flex items-center justify-between pb-2">
               <BrandLogo
                 variant={isDay ? "light" : "dark"}
-                className="h-13 sm:h-14 w-auto cursor-pointer hover:opacity-90 transition"
+                className="h-12 sm:h-14 w-auto cursor-pointer hover:opacity-90 transition"
                 onClick={() => onNavigate("landing")}
                 title="DepositGuard Home"
               />
@@ -338,7 +336,7 @@ export default function AuthPage({
                         onClick={() => setRole("tenant")}
                         className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                           role === "tenant"
-                            ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/60 shadow-xs shadow-emerald-500/20"
+                            ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/60 shadow-sm shadow-emerald-500/20"
                             : isDay
                             ? "bg-white/60 text-stone-600 border-stone-200 hover:border-stone-300"
                             : "bg-stone-900/60 text-stone-400 border-stone-800 hover:border-stone-700"
@@ -352,7 +350,7 @@ export default function AuthPage({
                         onClick={() => setRole("landlord")}
                         className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                           role === "landlord"
-                            ? "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/60 shadow-xs shadow-amber-500/20"
+                            ? "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/60 shadow-sm shadow-amber-500/20"
                             : isDay
                             ? "bg-white/60 text-stone-600 border-stone-200 hover:border-stone-300"
                             : "bg-stone-900/60 text-stone-400 border-stone-800 hover:border-stone-700"
@@ -414,15 +412,6 @@ export default function AuthPage({
                     <Label htmlFor="password" className="text-xs font-semibold text-stone-700 dark:text-stone-300">
                       Password <span className="text-emerald-600">*</span>
                     </Label>
-                    {!isRegister && (
-                      <button
-                        type="button"
-                        onClick={handleDemoFill}
-                        className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
-                      >
-                        Use Demo Credentials
-                      </button>
-                    )}
                   </div>
                 </BoxReveal>
                 <BoxReveal width="100%" boxColor={isDay ? "#C2B29F" : "#047857"} duration={0.3}>

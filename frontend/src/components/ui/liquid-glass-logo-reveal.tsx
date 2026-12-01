@@ -1151,7 +1151,7 @@ export type DepositGuardGlassRevealProps = Partial<GlassIconRevealProps> & {
 }
 
 export function DepositGuardGlassReveal({
-  themeMode = "light",
+  themeMode = "dark",
   tuning,
   ...props
 }: DepositGuardGlassRevealProps) {
@@ -1161,8 +1161,8 @@ export function DepositGuardGlassReveal({
       logo="/depositguard-emblem-ultra.png"
       label="DepositGuard"
       look={isDark ? "dark" : "light"}
-      background={isDark ? "#020617" : "#FAF8F5"}
-      plateColor={isDark ? "#0b1220" : "#ffffff"}
+      background={isDark ? "#070B11" : "#FAF8F5"}
+      plateColor={isDark ? "#0D141F" : "#ffffff"}
       logoColor={isDark ? "#10b981" : "#047857"}
       originalColors={true}
       iconPlate={isDark}

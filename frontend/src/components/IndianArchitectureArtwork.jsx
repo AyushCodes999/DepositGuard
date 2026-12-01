@@ -8,12 +8,20 @@ import React, { useEffect, useRef } from "react";
  * (direct DOM transform updates via refs so scrolling/hovering triggers zero React re-renders).
  * 
  * Layers (Back to Front):
- *  1. Far Background: Distant apartments, rooftop water tanks on stilts, domes/chhattris (#DDD6C7)
- *  2. Midground Back: Interconnected flats, balconies with railings, pitched tile roofs (#C2B29F)
- *  3. Midground Front: Rajasthani jharokhas, jaali lattice accents, stepped terraces (#7C6F64)
- *  4. Foreground: Intricate facades, warm amber glowing windows, emerald accents (#1F2D2B)
+ *  1. Far Background: Distant apartments, rooftop water tanks on stilts, domes/chhattris (#14202D)
+ *  2. Midground Back: Interconnected flats, balconies with railings, pitched tile roofs (#192836)
+ *  3. Midground Front: Rajasthani jharokhas, jaali lattice accents, stepped terraces (#1D2F3B)
+ *  4. Foreground: Intricate facades, warm amber glowing windows, emerald accents (#091017)
  */
-export default function IndianArchitectureArtwork() {
+export default function IndianArchitectureArtwork({ theme = "night" }) {
+  const isDay = theme === "day";
+  const cFar = isDay ? "#DDD6C7" : "#14202D";
+  const cMidBack = isDay ? "#C2B29F" : "#192836";
+  const cMidFront = isDay ? "#7C6F64" : "#1D2F3B";
+  const cHaze = isDay ? "#FAF8F4" : "#0D1723";
+  const cFore = isDay ? "#1F2D2B" : "#091017";
+  const cGable = isDay ? "#182422" : "#0D1720";
+  const cTrim = isDay ? "#15211F" : "#070D12";
   const rafRef = useRef(0);
   const l1Ref = useRef(null);
   const l2Ref = useRef(null);
@@ -130,38 +138,38 @@ export default function IndianArchitectureArtwork() {
         <defs>
           {/* Jaali lattice pattern for midground balconies */}
           <pattern id="jaali-mid" width="8" height="8" patternUnits="userSpaceOnUse">
-            <circle cx="4" cy="4" r="1.6" fill="#7C6F64" opacity="0.6" />
-            <path d="M0 4h8M4 0v8" stroke="#7C6F64" strokeWidth="0.5" opacity="0.35" />
+            <circle cx="4" cy="4" r="1.6" fill={cMidFront} opacity="0.6" />
+            <path d="M0 4h8M4 0v8" stroke={cMidFront} strokeWidth="0.5" opacity="0.35" />
           </pattern>
 
           {/* Jaali lattice pattern for foreground balconies */}
           <pattern id="jaali-fore" width="10" height="10" patternUnits="userSpaceOnUse">
-            <circle cx="5" cy="5" r="2.2" fill="#1F2D2B" opacity="0.75" />
-            <path d="M0 5h10M5 0v10" stroke="#1F2D2B" strokeWidth="0.7" opacity="0.45" />
+            <circle cx="5" cy="5" r="2.2" fill={cFore} opacity="0.75" />
+            <path d="M0 5h10M5 0v10" stroke={cFore} strokeWidth="0.7" opacity="0.45" />
           </pattern>
 
           {/* Mangalore tile roof hatch texture */}
           <pattern id="mangalore-tile" width="6" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
-            <line x1="0" y1="0" x2="0" y2="4" stroke="#15211F" strokeWidth="0.9" opacity="0.3" />
+            <line x1="0" y1="0" x2="0" y2="4" stroke={cTrim} strokeWidth="0.9" opacity="0.3" />
           </pattern>
 
           {/* Atmospheric sky haze gradient */}
           <linearGradient id="skyHaze" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FAF8F4" stopOpacity="0" />
-            <stop offset="60%" stopColor="#FAF8F4" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#FAF8F4" stopOpacity="0.85" />
+            <stop offset="0%" stopColor={cHaze} stopOpacity="0" />
+            <stop offset="60%" stopColor={cHaze} stopOpacity="0.45" />
+            <stop offset="100%" stopColor={cHaze} stopOpacity="0.85" />
           </linearGradient>
 
           {/* Soft grounding gradient to bottom edge */}
           <linearGradient id="groundBlend" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#1F2D2B" stopOpacity="0" />
-            <stop offset="80%" stopColor="#1F2D2B" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#1F2D2B" stopOpacity="1" />
+            <stop offset="0%" stopColor={cFore} stopOpacity="0" />
+            <stop offset="80%" stopColor={cFore} stopOpacity="0.95" />
+            <stop offset="100%" stopColor={cFore} stopOpacity="1" />
           </linearGradient>
         </defs>
 
         {/* =====================================================================
-            LAYER 1: FAR BACKGROUND (Muted Warm Stone: #DDD6C7)
+            LAYER 1: FAR BACKGROUND (Muted Warm Stone: #14202D)
             Distant skyline of Indian apartment blocks, rooftop water tanks on stilts,
             stair mumties, communication poles, and subtle Rajasthani cupolas/chhattris.
         ===================================================================== */}
@@ -172,7 +180,7 @@ export default function IndianArchitectureArtwork() {
         >
           {/* Distant Apartments Silhouette */}
           <path
-            fill="#DDD6C7"
+            fill={cFar}
             d="
               M0,540 L0,270 
               L45,270 L45,245 L95,245 L95,270 L140,270 L140,290 
@@ -237,7 +245,7 @@ export default function IndianArchitectureArtwork() {
           </g>
 
           {/* Distant repetitive slit windows */}
-          <g fill="#FAF8F4" opacity="0.35">
+          <g fill={cHaze} opacity="0.35">
             <rect x="25" y="280" width="5" height="8" rx="1" />
             <rect x="35" y="280" width="5" height="8" rx="1" />
             <rect x="65" y="260" width="5" height="8" rx="1" />
@@ -262,7 +270,7 @@ export default function IndianArchitectureArtwork() {
         </g>
 
         {/* =====================================================================
-            LAYER 2: MIDGROUND BACK (Dusty Sandstone: #C2B29F)
+            LAYER 2: MIDGROUND BACK (Dusty Sandstone: #192836)
             Residential flats, cantilevers, stepped terraces, Mangalore-tiled roof slopes,
             vertical balcony railings, and window sunshade chajjas.
         ===================================================================== */}
@@ -273,7 +281,7 @@ export default function IndianArchitectureArtwork() {
         >
           {/* Main silhouette of 3-4 story flats */}
           <path
-            fill="#C2B29F"
+            fill={cMidBack}
             d="
               M0,540 L0,320
               L35,320 L55,295 L115,295 L135,320 L160,320 L160,305 L215,305 L215,335
@@ -362,7 +370,7 @@ export default function IndianArchitectureArtwork() {
         </g>
 
         {/* =====================================================================
-            LAYER 3: MIDGROUND FRONT (Warm Terracotta-Slate: #7C6F64)
+            LAYER 3: MIDGROUND FRONT (Warm Terracotta-Slate: #1D2F3B)
             Interconnected residential homes, projecting Rajasthani jharokhas,
             jaali lattice screen panels, stepped parapets, and exterior dog-leg stairs.
         ===================================================================== */}
@@ -373,7 +381,7 @@ export default function IndianArchitectureArtwork() {
         >
           {/* Main silhouette of interconnected homes */}
           <path
-            fill="#7C6F64"
+            fill={cMidFront}
             d="
               M0,540 L0,360
               L40,360 L40,330 L105,330 L105,355 L150,355 L175,325 L235,325 L260,355
@@ -477,7 +485,7 @@ export default function IndianArchitectureArtwork() {
         </g>
 
         {/* =====================================================================
-            LAYER 4: FOREGROUND (Deep Charcoal-Forest: #1F2D2B)
+            LAYER 4: FOREGROUND (Deep Charcoal-Forest: #091017)
             Detailed neighborhood streetscape facades, traditional doorway portals,
             carved wooden brackets, Mangalore tile gables, soft warm glowing amber windows
             (#FBBF24 with gentle pulse animation), and subtle emerald accents (#10B981).
@@ -488,7 +496,7 @@ export default function IndianArchitectureArtwork() {
         >
           {/* Main detailed foreground facade silhouette */}
           <path
-            fill="#1F2D2B"
+            fill={cFore}
             d="
               M0,540 L0,390
               L50,390 L85,348 L170,348 L205,390 L245,390 L275,355 L350,355 L380,390
@@ -501,48 +509,48 @@ export default function IndianArchitectureArtwork() {
 
           {/* Mangalore Clay Tile Slanted Roof Gables on Foreground Row */}
           {/* Roof 1 (x: 50..205) */}
-          <polygon points="46,392 128,335 209,392" fill="#182422" />
+          <polygon points="46,392 128,335 209,392" fill={cGable} />
           <polygon points="46,392 128,335 209,392" fill="url(#mangalore-tile)" />
           {/* Ridge finial */}
           <path d="M125,335 L128,324 L131,335 Z" fill="#10B981" />
 
           {/* Roof 2 (x: 245..380) */}
-          <polygon points="242,392 312,342 383,392" fill="#182422" />
+          <polygon points="242,392 312,342 383,392" fill={cGable} />
           <polygon points="242,392 312,342 383,392" fill="url(#mangalore-tile)" />
           <path d="M310,342 L312,333 L314,342 Z" fill="#10B981" />
 
           {/* Roof 3 (x: 425..580) */}
-          <polygon points="421,392 502,332 584,392" fill="#182422" />
+          <polygon points="421,392 502,332 584,392" fill={cGable} />
           <polygon points="421,392 502,332 584,392" fill="url(#mangalore-tile)" />
           <path d="M499,332 L502,321 L505,332 Z" fill="#10B981" />
 
           {/* Roof 4 (x: 620..770) */}
-          <polygon points="617,392 695,337 773,392" fill="#182422" />
+          <polygon points="617,392 695,337 773,392" fill={cGable} />
           <polygon points="617,392 695,337 773,392" fill="url(#mangalore-tile)" />
           <path d="M693,337 L695,327 L697,337 Z" fill="#10B981" />
 
           {/* Roof 5 (x: 815..970) */}
-          <polygon points="811,392 892,332 974,392" fill="#182422" />
+          <polygon points="811,392 892,332 974,392" fill={cGable} />
           <polygon points="811,392 892,332 974,392" fill="url(#mangalore-tile)" />
           <path d="M889,332 L892,321 L895,332 Z" fill="#10B981" />
 
           {/* Roof 6 (x: 1010..1160) */}
-          <polygon points="1007,392 1085,338 1163,392" fill="#182422" />
+          <polygon points="1007,392 1085,338 1163,392" fill={cGable} />
           <polygon points="1007,392 1085,338 1163,392" fill="url(#mangalore-tile)" />
           <path d="M1083,338 L1085,328 L1087,338 Z" fill="#10B981" />
 
           {/* Roof 7 (x: 1205..1360) */}
-          <polygon points="1201,392 1282,334 1364,392" fill="#182422" />
+          <polygon points="1201,392 1282,334 1364,392" fill={cGable} />
           <polygon points="1201,392 1282,334 1364,392" fill="url(#mangalore-tile)" />
           <path d="M1279,334 L1282,323 L1285,334 Z" fill="#10B981" />
 
           {/* Roof 8 (x: 1400..1550) */}
-          <polygon points="1397,392 1475,337 1553,392" fill="#182422" />
+          <polygon points="1397,392 1475,337 1553,392" fill={cGable} />
           <polygon points="1397,392 1475,337 1553,392" fill="url(#mangalore-tile)" />
           <path d="M1473,337 L1475,327 L1477,337 Z" fill="#10B981" />
 
           {/* Detailed Eaves Brackets under Roof Gables (Wooden todis) */}
-          <g fill="#15211F">
+          <g fill={cTrim}>
             <polygon points="75,372 82,372 75,385" />
             <polygon points="100,358 107,358 100,371" />
             <polygon points="155,358 148,358 155,371" />
@@ -652,7 +660,7 @@ export default function IndianArchitectureArtwork() {
           </g>
 
           {/* Window mullion grid lines */}
-          <g stroke="#1F2D2B" strokeWidth="1.2" opacity="0.65">
+          <g stroke={cFore} strokeWidth="1.2" opacity="0.65">
             <line x1="89" y1="415" x2="89" y2="441" />
             <line x1="80" y1="428" x2="98" y2="428" />
             <line x1="167" y1="415" x2="167" y2="441" />
@@ -682,7 +690,7 @@ export default function IndianArchitectureArtwork() {
             {/* Entry Portal 1 (x: 128) */}
             <path
               d="M118,485 L118,446 C118,438 123,433 128,433 C133,433 138,438 138,446 L138,485 Z"
-              fill="#182422"
+              fill={cGable}
             />
             <path
               d="M116,446 C116,436 122,431 128,431 C134,431 140,436 140,446"
@@ -695,7 +703,7 @@ export default function IndianArchitectureArtwork() {
             {/* Entry Portal 2 (x: 502) */}
             <path
               d="M492,485 L492,446 C492,438 497,433 502,433 C507,433 512,438 512,446 L512,485 Z"
-              fill="#182422"
+              fill={cGable}
             />
             <path
               d="M490,446 C490,436 496,431 502,431 C508,431 514,436 514,446"
@@ -708,7 +716,7 @@ export default function IndianArchitectureArtwork() {
             {/* Entry Portal 3 (x: 892 - Central Grand Haveli Doorway) */}
             <path
               d="M880,485 L880,444 C880,435 886,430 892,430 C898,430 904,435 904,444 L904,485 Z"
-              fill="#182422"
+              fill={cGable}
             />
             <path
               d="M878,444 C878,433 885,427 892,427 C899,427 906,433 906,444"
@@ -721,7 +729,7 @@ export default function IndianArchitectureArtwork() {
             {/* Entry Portal 4 (x: 1282) */}
             <path
               d="M1272,485 L1272,446 C1272,438 1277,433 1282,433 C1287,433 1292,438 1292,446 L1292,485 Z"
-              fill="#182422"
+              fill={cGable}
             />
             <path
               d="M1270,446 C1270,436 1276,431 1282,431 C1288,431 1294,436 1294,446"
@@ -739,7 +747,7 @@ export default function IndianArchitectureArtwork() {
           <rect x="1220" y="398" width="125" height="12" fill="url(#jaali-fore)" />
 
           {/* Ground level threshold base across full width */}
-          <rect x="0" y="485" width="1600" height="55" fill="#1F2D2B" />
+          <rect x="0" y="485" width="1600" height="55" fill={cFore} />
         </g>
       </svg>
     </div>
