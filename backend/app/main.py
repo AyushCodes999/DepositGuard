@@ -6,6 +6,7 @@ Run 2: Full AI Integration, GuardBot, Before/After Comparison, Settlements, and 
 
 import asyncio
 import logging
+import re
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -87,9 +88,18 @@ def root():
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     logger.exception(f"Unhandled server error on {request.method} {request.url.path}: {type(exc).__name__}")
+    headers = {}
+    origin = request.headers.get("origin", "")
+    if origin and (
+        origin.rstrip("/") in settings.cors_origins_list
+        or re.match(r"^https://.*\.vercel\.app$", origin)
+    ):
+        headers["Access-Control-Allow-Origin"] = origin
+        headers["Access-Control-Allow-Credentials"] = "true"
     return JSONResponse(
         status_code=500,
-        content={"detail": f"Internal server error ({type(exc).__name__}). Please check backend logs."}
+        content={"detail": f"Internal server error ({type(exc).__name__}). Please check backend logs."},
+        headers=headers,
     )
 
 

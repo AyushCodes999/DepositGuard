@@ -247,6 +247,7 @@ def init_db():
                 pass
         else:
             try:
+                conn.execute(text("ALTER TABLE profiles DROP CONSTRAINT IF EXISTS profiles_id_fkey"))
                 conn.execute(text("ALTER TABLE profiles ADD COLUMN IF NOT EXISTS password_hash VARCHAR"))
                 conn.execute(text("ALTER TABLE profiles ADD COLUMN IF NOT EXISTS email_verified BOOLEAN DEFAULT TRUE"))
                 conn.commit()
