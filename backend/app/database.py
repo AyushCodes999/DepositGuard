@@ -12,17 +12,14 @@ from sqlalchemy import (
 from sqlalchemy.orm import declarative_base, sessionmaker, relationship
 from app.config import settings
 
-# If using PostgreSQL with Supabase, ensure connect_args suitable for postgres and PgBouncer pooler
+# If using PostgreSQL with Supabase, ensure connect_args suitable for psycopg2 + SSL
 if settings.DATABASE_URL.startswith("sqlite"):
     connect_args = {"check_same_thread": False}
     engine = create_engine(settings.DATABASE_URL, connect_args=connect_args)
 else:
-    # PostgreSQL (Supabase / Render)
-    # Ensure sslmode=require and disable prepared statements for PgBouncer / Transaction Pooler
-    pg_connect_args = {
-        "sslmode": "require",
-        "prepare_threshold": 0
-    }
+    # PostgreSQL (Supabase / Render) via psycopg2
+    # Note: prepare_threshold is only supported by psycopg v3, NOT psycopg2
+    pg_connect_args = {"sslmode": "require"}
     engine = create_engine(
         settings.DATABASE_URL,
         connect_args=pg_connect_args,
@@ -237,16 +234,24 @@ class AIComparisonModel(Base):
 
 def init_db():
     Base.metadata.create_all(bind=engine)
-    # Safe SQLite column migration for existing database files
+    # Safe column migrations for existing databases
     with engine.connect() as conn:
-        try:
-            result = conn.execute(text("PRAGMA table_info(profiles)")).fetchall()
-            col_names = [row[1] for row in result]
-            if "email_verified" not in col_names:
-                conn.execute(text("ALTER TABLE profiles ADD COLUMN email_verified BOOLEAN DEFAULT 0"))
+        if settings.DATABASE_URL.startswith("sqlite"):
+            try:
+                result = conn.execute(text("PRAGMA table_info(profiles)")).fetchall()
+                col_names = [row[1] for row in result]
+                if "email_verified" not in col_names:
+                    conn.execute(text("ALTER TABLE profiles ADD COLUMN email_verified BOOLEAN DEFAULT 0"))
+                    conn.commit()
+            except Exception:
+                pass
+        else:
+            try:
+                conn.execute(text("ALTER TABLE profiles ADD COLUMN IF NOT EXISTS password_hash VARCHAR"))
+                conn.execute(text("ALTER TABLE profiles ADD COLUMN IF NOT EXISTS email_verified BOOLEAN DEFAULT TRUE"))
                 conn.commit()
-        except Exception:
-            pass
+            except Exception:
+                pass
 
 
 def get_db():

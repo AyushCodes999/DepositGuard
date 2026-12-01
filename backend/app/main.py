@@ -7,10 +7,12 @@ Run 2: Full AI Integration, GuardBot, Before/After Comparison, Settlements, and 
 import asyncio
 import logging
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
 from app.config import settings
-from app.database import init_db
+from app.database import init_db, SessionLocal
 from app.services.ai_service import check_models_availability
 from app.routers import (
     auth, properties, inspections, photos, approvals, amendments, verify,
@@ -82,6 +84,24 @@ def root():
     }
 
 
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    logger.exception(f"Unhandled server error on {request.method} {request.url.path}: {type(exc).__name__}")
+    return JSONResponse(
+        status_code=500,
+        content={"detail": f"Internal server error ({type(exc).__name__}). Please check backend logs."}
+    )
+
+
 @app.get("/health")
 def health_check():
-    return {"status": "healthy"}
+    db_status = "connected"
+    try:
+        db = SessionLocal()
+        try:
+            db.execute(text("SELECT 1"))
+        finally:
+            db.close()
+    except Exception as e:
+        db_status = f"error:{type(e).__name__}"
+    return {"status": "healthy" if db_status == "connected" else "degraded", "database": db_status}
