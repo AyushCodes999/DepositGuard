@@ -58,7 +58,7 @@ async function request(endpoint, options = {}) {
     err.status = response.status;
     err.errorCode = errorCode;
 
-    if (response.status === 401 && !endpoint.includes("/auth/login") && !endpoint.includes("/auth/register") && !endpoint.includes("/auth/verify-otp")) {
+    if (response.status === 401 && !endpoint.includes("/auth/login") && !endpoint.includes("/auth/register")) {
       localStorage.removeItem("depositguard_token");
       localStorage.removeItem("depositguard_user");
       window.dispatchEvent(new Event("depositguard_auth_error"));
@@ -71,12 +71,10 @@ async function request(endpoint, options = {}) {
 }
 
 export const api = {
-  // Auth & Email OTP Verification
+  // Auth
   register: (data) => request("/auth/register", { method: "POST", body: JSON.stringify(data) }),
   login: (data) => request("/auth/login", { method: "POST", body: JSON.stringify(data) }),
   getMe: () => request("/auth/me", { method: "GET" }),
-  sendOtp: (data) => request("/auth/send-otp", { method: "POST", body: JSON.stringify(data) }),
-  verifyOtp: (data) => request("/auth/verify-otp", { method: "POST", body: JSON.stringify(data) }),
 
   // Properties
   listProperties: () => request("/properties", { method: "GET" }),

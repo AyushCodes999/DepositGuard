@@ -73,14 +73,13 @@ export function AuthProvider({ children }) {
     return data.user;
   };
 
-  const register = async (email, password, fullName, role, phone = "", otpToken = "") => {
+  const register = async (email, password, fullName, role, phone = "") => {
     const data = await api.register({
       email,
       password,
       full_name: fullName,
       role,
-      phone,
-      otp_token: otpToken
+      phone
     });
     localStorage.setItem("depositguard_token", data.access_token);
     try {

@@ -13,32 +13,12 @@ from pydantic import BaseModel, Field, EmailStr
 # =============================================================================
 # Auth & User Schemas
 # =============================================================================
-class SendOtpRequest(BaseModel):
-    email: EmailStr
-    purpose: Optional[str] = "registration"
-
-
-class VerifyOtpRequest(BaseModel):
-    email: EmailStr
-    otp: str = Field(min_length=6, max_length=6)
-    purpose: Optional[str] = "registration"
-
-
-class OtpResponse(BaseModel):
-    success: bool
-    message: str
-    email: str
-    dev_code: Optional[str] = None
-    verification_token: Optional[str] = None
-
-
 class UserRegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=6)
     full_name: str = Field(min_length=2)
     phone: Optional[str] = None
     role: str = Field(pattern="^(tenant|landlord)$")
-    otp_token: Optional[str] = None
 
 
 class UserLoginRequest(BaseModel):

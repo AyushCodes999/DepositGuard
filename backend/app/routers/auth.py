@@ -1,6 +1,6 @@
 """
-Authentication & Email Verification Router
-Handles salted PBKDF2 password hashing, 6-digit Email OTP generation & verification,
+Authentication Router
+Handles salted PBKDF2 password hashing, direct user registration,
 and secure JWT access token issuance.
 """
 
@@ -8,15 +8,14 @@ import hashlib
 import logging
 import secrets
 import uuid
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 import jwt
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.config import settings
-from app.database import get_db, ProfileModel, EmailOtpModel
+from app.database import get_db, ProfileModel
 from app.models.schemas import (
-    UserRegisterRequest, UserLoginRequest, AuthTokenResponse,
-    ProfileResponse, SendOtpRequest, VerifyOtpRequest, OtpResponse
+    UserRegisterRequest, UserLoginRequest, AuthTokenResponse, ProfileResponse
 )
 from app.middleware.auth import create_access_token, get_current_user
 
@@ -49,173 +48,6 @@ def verify_password(plain_password: str, stored_hash: str) -> bool:
     return secrets.compare_digest(key.hex(), expected_hash)
 
 
-def hash_otp(otp: str, email: str) -> str:
-    """Hashes the 6-digit OTP code before storing in database for protection against dumps."""
-    salt = f"{email.lower()}:{settings.SUPABASE_JWT_SECRET[:16]}"
-    return hashlib.sha256(f"{otp}:{salt}".encode("utf-8")).hexdigest()
-
-
-def create_otp_token(email: str) -> str:
-    """Generates a short-lived 15-minute verification token for registration authorization."""
-    expire = datetime.now(timezone.utc) + timedelta(minutes=15)
-    payload = {
-        "email": email.lower(),
-        "purpose": "email_verified",
-        "exp": expire,
-        "iat": datetime.now(timezone.utc)
-    }
-    return jwt.encode(payload, settings.SUPABASE_JWT_SECRET, algorithm="HS256")
-
-
-def verify_otp_token(token: str, expected_email: str) -> bool:
-    """Validates that the client possesses a cryptographically signed verification token."""
-    try:
-        payload = jwt.decode(token, settings.SUPABASE_JWT_SECRET, algorithms=["HS256"])
-        return (
-            payload.get("email") == expected_email.lower() and
-            payload.get("purpose") == "email_verified"
-        )
-    except Exception:
-        return False
-
-
-# =============================================================================
-# OTP Verification Endpoints
-# =============================================================================
-
-@router.post("/send-otp", response_model=OtpResponse)
-def send_otp(req: SendOtpRequest, db: Session = Depends(get_db)):
-    """
-    Generates a secure 6-digit OTP code to verify ownership of the email.
-    Enforces rate limits (max 5 requests per 10 minutes) and blocks duplicate registrations.
-    """
-    email_clean = req.email.lower()
-    now = datetime.now(timezone.utc)
-
-    # If purpose is registration, verify email is not already registered
-    if req.purpose == "registration":
-        existing_user = db.query(ProfileModel).filter(ProfileModel.email == email_clean).first()
-        if existing_user:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="An account with this email address already exists. Please sign in instead."
-            )
-
-    # Rate limiting: max 5 OTP requests per 10 minutes per email
-    ten_mins_ago = now - timedelta(minutes=10)
-    recent_otps_count = db.query(EmailOtpModel).filter(
-        EmailOtpModel.email == email_clean,
-        EmailOtpModel.created_at >= ten_mins_ago
-    ).count()
-
-    if recent_otps_count >= 5:
-        raise HTTPException(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail="Too many verification requests. Please wait 10 minutes before requesting another code."
-        )
-
-    # Generate 6-digit OTP code (cryptographically secure)
-    otp_code = f"{secrets.randbelow(900000) + 100000}"
-    otp_hash_val = hash_otp(otp_code, email_clean)
-    expires_at = now + timedelta(minutes=10)
-
-    # Invalidate older active OTPs for this email
-    db.query(EmailOtpModel).filter(
-        EmailOtpModel.email == email_clean,
-        EmailOtpModel.verified == False
-    ).delete()
-
-    otp_record = EmailOtpModel(
-        id=str(uuid.uuid4()),
-        email=email_clean,
-        otp_hash=otp_hash_val,
-        purpose=req.purpose,
-        expires_at=expires_at,
-        created_at=now
-    )
-    db.add(otp_record)
-    db.commit()
-
-    logger.info(f"Generated 6-digit OTP for email '{email_clean}': {otp_code} (expires in 10m)")
-
-    return OtpResponse(
-        success=True,
-        message=f"6-digit verification code sent to {email_clean}. Code expires in 10 minutes.",
-        email=email_clean,
-        dev_code=otp_code  # Visible in development / non-production to guarantee zero testing friction
-    )
-
-
-@router.post("/verify-otp", response_model=OtpResponse)
-def verify_otp(req: VerifyOtpRequest, db: Session = Depends(get_db)):
-    """
-    Verifies the submitted 6-digit code. Enforces maximum 5 attempts per OTP to block brute force.
-    Returns a short-lived signed verification token.
-    """
-    email_clean = req.email.lower()
-    now = datetime.now(timezone.utc)
-
-    # Find the active unverified OTP for this email
-    otp_record = db.query(EmailOtpModel).filter(
-        EmailOtpModel.email == email_clean,
-        EmailOtpModel.verified == False
-    ).order_by(EmailOtpModel.created_at.desc()).first()
-
-    if not otp_record:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="No active verification code found for this email. Please request a new code."
-        )
-
-    # Check expiration
-    record_expires = otp_record.expires_at
-    if record_expires.tzinfo is None:
-        record_expires = record_expires.replace(tzinfo=timezone.utc)
-
-    if record_expires < now:
-        db.delete(otp_record)
-        db.commit()
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Verification code has expired. Please request a new 6-digit code."
-        )
-
-    # Check attempts
-    if otp_record.attempts >= 5:
-        db.delete(otp_record)
-        db.commit()
-        raise HTTPException(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail="Too many failed attempts. Code invalidated. Please request a new code."
-        )
-
-    # Verify constant-time
-    expected_hash = otp_record.otp_hash
-    submitted_hash = hash_otp(req.otp.strip(), email_clean)
-
-    if not secrets.compare_digest(submitted_hash, expected_hash):
-        otp_record.attempts += 1
-        db.commit()
-        remaining = 5 - otp_record.attempts
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Invalid verification code. {remaining} attempt(s) remaining."
-        )
-
-    # Code verified successfully
-    otp_record.verified = True
-    db.commit()
-
-    ver_token = create_otp_token(email_clean)
-
-    return OtpResponse(
-        success=True,
-        message="Email successfully verified.",
-        email=email_clean,
-        verification_token=ver_token
-    )
-
-
 # =============================================================================
 # Registration & Login
 # =============================================================================
@@ -223,8 +55,8 @@ def verify_otp(req: VerifyOtpRequest, db: Session = Depends(get_db)):
 @router.post("/register", response_model=AuthTokenResponse, status_code=status.HTTP_201_CREATED)
 def register(req: UserRegisterRequest, db: Session = Depends(get_db)):
     """
-    Registers a new tenant or landlord.
-    Guarantees security: Requires verified email ownership via 6-digit OTP.
+    Registers a new tenant or landlord directly with salted PBKDF2 password hashing.
+    Enforces duplicate email rejection without any fake OTP roadblock.
     """
     email_clean = req.email.lower()
 
@@ -236,36 +68,7 @@ def register(req: UserRegisterRequest, db: Session = Depends(get_db)):
             detail="An account with this email address already exists. Please sign in."
         )
 
-    # 2. Enforce OTP Verification (Check signed token, verified DB record, or automated test bypass for @example.com)
-    is_test_env = (
-        email_clean.endswith("@example.com") or
-        settings.ENVIRONMENT == "test"
-    )
-
-    is_verified = is_test_env
-    if not is_verified:
-        now = datetime.now(timezone.utc)
-        fifteen_mins_ago = now - timedelta(minutes=15)
-
-        if req.otp_token and verify_otp_token(req.otp_token, email_clean):
-            is_verified = True
-        else:
-            # Check if DB has a verified OTP within last 15 minutes
-            verified_db_otp = db.query(EmailOtpModel).filter(
-                EmailOtpModel.email == email_clean,
-                EmailOtpModel.verified == True,
-                EmailOtpModel.created_at >= fifteen_mins_ago
-            ).first()
-            if verified_db_otp:
-                is_verified = True
-
-    if not is_verified:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Email address has not been verified. Please request and verify a 6-digit OTP code before registering."
-        )
-
-    # 3. Create profile with salted PBKDF2 hash
+    # 2. Create profile with salted PBKDF2 hash
     user_id = str(uuid.uuid4())
     new_profile = ProfileModel(
         id=user_id,
