@@ -1,10 +1,11 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 
 /**
  * IndianArchitectureArtwork
  * 
  * A layered, interconnected Indian residential architecture artwork.
- * Built with clean, crisp multi-layer SVG + subtle CSS/scroll parallax.
+ * Built with clean, crisp multi-layer SVG + GPU-composited scroll/pointer parallax
+ * (direct DOM transform updates via refs so scrolling/hovering triggers zero React re-renders).
  * 
  * Layers (Back to Front):
  *  1. Far Background: Distant apartments, rooftop water tanks on stilts, domes/chhattris (#DDD6C7)
@@ -13,9 +14,11 @@ import React, { useEffect, useState, useRef } from "react";
  *  4. Foreground: Intricate facades, warm amber glowing windows, emerald accents (#1F2D2B)
  */
 export default function IndianArchitectureArtwork() {
-  const [scrollY, setScrollY] = useState(0);
-  const [pointerX, setPointerX] = useState(0);
   const rafRef = useRef(0);
+  const l1Ref = useRef(null);
+  const l2Ref = useRef(null);
+  const l3Ref = useRef(null);
+  const l4Ref = useRef(null);
 
   useEffect(() => {
     let currentScroll = window.scrollY || 0;
@@ -24,6 +27,23 @@ export default function IndianArchitectureArtwork() {
     let targetPx = 0;
 
     let isRunning = false;
+
+    const applyTransforms = () => {
+      const vh = window.innerHeight || 800;
+      const par = Math.min(1.4, Math.max(0, currentScroll / vh));
+      if (l1Ref.current) {
+        l1Ref.current.style.transform = `translate3d(${(currentPx * -5).toFixed(1)}px, ${(par * 18).toFixed(1)}px, 0)`;
+      }
+      if (l2Ref.current) {
+        l2Ref.current.style.transform = `translate3d(${(currentPx * -10).toFixed(1)}px, ${(par * 38).toFixed(1)}px, 0)`;
+      }
+      if (l3Ref.current) {
+        l3Ref.current.style.transform = `translate3d(${(currentPx * -16).toFixed(1)}px, ${(par * 62).toFixed(1)}px, 0)`;
+      }
+      if (l4Ref.current) {
+        l4Ref.current.style.transform = `translate3d(${(currentPx * -22).toFixed(1)}px, ${(par * 90).toFixed(1)}px, 0)`;
+      }
+    };
 
     const requestTick = () => {
       if (!isRunning) {
@@ -59,14 +79,12 @@ export default function IndianArchitectureArtwork() {
       if (Math.abs(scrollDiff) > 0.1 || Math.abs(pxDiff) > 0.002) {
         currentScroll += scrollDiff * 0.12;
         currentPx += pxDiff * 0.08;
-        setScrollY(currentScroll);
-        setPointerX(currentPx);
+        applyTransforms();
         rafRef.current = requestAnimationFrame(tick);
       } else {
         currentScroll = targetScroll;
         currentPx = targetPx;
-        setScrollY(currentScroll);
-        setPointerX(currentPx);
+        applyTransforms();
         isRunning = false;
       }
     };
@@ -81,25 +99,11 @@ export default function IndianArchitectureArtwork() {
     };
   }, []);
 
-  // Parallax ratio normalized by viewport height
-  const vh = typeof window !== "undefined" ? window.innerHeight || 800 : 800;
-  const par = Math.min(1.4, Math.max(0, scrollY / vh));
-
-  // Multi-layer vertical shift on scroll and subtle horizontal tilt on pointer
-  const l1Y = (par * 18).toFixed(1);
-  const l1X = (pointerX * -5).toFixed(1);
-
-  const l2Y = (par * 38).toFixed(1);
-  const l2X = (pointerX * -10).toFixed(1);
-
-  const l3Y = (par * 62).toFixed(1);
-  const l3X = (pointerX * -16).toFixed(1);
-
-  const l4Y = (par * 90).toFixed(1);
-  const l4X = (pointerX * -22).toFixed(1);
-
   return (
-    <div className="absolute inset-x-0 bottom-0 w-full h-[46vh] sm:h-[48vh] min-h-[360px] max-h-[560px] pointer-events-none select-none overflow-hidden z-[1] flex items-end">
+    <div
+      className="absolute inset-x-0 bottom-0 w-full h-[46vh] sm:h-[48vh] min-h-[360px] max-h-[560px] pointer-events-none select-none overflow-hidden z-[1] flex items-end"
+      style={{ contain: "layout style paint" }}
+    >
       <style>{`
         @keyframes amberWindowPulse {
           0%, 100% { opacity: 0.55; }
@@ -162,10 +166,8 @@ export default function IndianArchitectureArtwork() {
             stair mumties, communication poles, and subtle Rajasthani cupolas/chhattris.
         ===================================================================== */}
         <g
-          style={{
-            transform: `translate3d(${l1X}px, ${l1Y}px, 0)`,
-            transition: "transform 100ms ease-out",
-          }}
+          ref={l1Ref}
+          style={{ willChange: "transform" }}
           opacity="0.88"
         >
           {/* Distant Apartments Silhouette */}
@@ -265,10 +267,8 @@ export default function IndianArchitectureArtwork() {
             vertical balcony railings, and window sunshade chajjas.
         ===================================================================== */}
         <g
-          style={{
-            transform: `translate3d(${l2X}px, ${l2Y}px, 0)`,
-            transition: "transform 100ms ease-out",
-          }}
+          ref={l2Ref}
+          style={{ willChange: "transform" }}
           opacity="0.94"
         >
           {/* Main silhouette of 3-4 story flats */}
@@ -367,10 +367,8 @@ export default function IndianArchitectureArtwork() {
             jaali lattice screen panels, stepped parapets, and exterior dog-leg stairs.
         ===================================================================== */}
         <g
-          style={{
-            transform: `translate3d(${l3X}px, ${l3Y}px, 0)`,
-            transition: "transform 100ms ease-out",
-          }}
+          ref={l3Ref}
+          style={{ willChange: "transform" }}
           opacity="0.98"
         >
           {/* Main silhouette of interconnected homes */}
@@ -485,10 +483,8 @@ export default function IndianArchitectureArtwork() {
             (#FBBF24 with gentle pulse animation), and subtle emerald accents (#10B981).
         ===================================================================== */}
         <g
-          style={{
-            transform: `translate3d(${l4X}px, ${l4Y}px, 0)`,
-            transition: "transform 100ms ease-out",
-          }}
+          ref={l4Ref}
+          style={{ willChange: "transform" }}
         >
           {/* Main detailed foreground facade silhouette */}
           <path

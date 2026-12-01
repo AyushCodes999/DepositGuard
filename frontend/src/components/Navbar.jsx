@@ -1,7 +1,8 @@
 import React from "react";
 import { useAuth } from "../context/AuthContext";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, Sparkles } from "lucide-react";
 import BrandLogo from "./BrandLogo";
+import { triggerInteractiveBrandReplay } from "../utils/crystalVaultShimmer";
 
 export default function Navbar({ onNavigate, currentPage, theme = "night", onToggleTheme }) {
   const { user, logout } = useAuth();
@@ -18,19 +19,36 @@ export default function Navbar({ onNavigate, currentPage, theme = "night", onTog
       : "bg-slate-950/70 border-white/[0.08] text-white shadow-[0_4px_30px_rgba(0,0,0,0.3)]"
       }`}>
       <div className="w-full px-6 sm:px-10 md:px-12 lg:px-16 xl:px-20 h-20 sm:h-22 flex items-center justify-between">
-        {/* Brand */}
-        <div
-          onClick={() => onNavigate("landing")}
-          className="flex items-center space-x-3 cursor-pointer select-none group"
-          title="DepositGuard Home"
-        >
-          {/* Standalone icon on mobile breakpoints, full lockup on tablet/desktop */}
-          <div className="sm:hidden">
-            <BrandLogo variant="icon" className="h-11 w-11" />
+        {/* Brand + Optional Interactive Reveal Replay */}
+        <div className="flex items-center space-x-2 sm:space-x-3">
+          <div
+            onClick={() => onNavigate("landing")}
+            className="flex items-center space-x-3 cursor-pointer select-none group"
+            title="DepositGuard Home"
+          >
+            {/* Standalone icon on mobile breakpoints, full lockup on tablet/desktop */}
+            <div className="sm:hidden">
+              <BrandLogo variant="icon" className="h-11 w-11" />
+            </div>
+            <div className="hidden sm:block">
+              <BrandLogo variant={isDay ? "light" : "dark"} className="h-13 sm:h-15 md:h-16" />
+            </div>
           </div>
-          <div className="hidden sm:block">
-            <BrandLogo variant={isDay ? "light" : "dark"} className="h-13 sm:h-15 md:h-16" />
-          </div>
+
+          <button
+            type="button"
+            onClick={() => triggerInteractiveBrandReplay({ withSound: true })}
+            className={`hidden md:inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide border transition-all duration-200 cursor-pointer opacity-75 hover:opacity-100 ${
+              isDay
+                ? "bg-white/70 border-stone-200 text-stone-600 hover:text-emerald-800 hover:border-emerald-500/40"
+                : "bg-white/[0.04] border-white/[0.08] text-slate-400 hover:text-emerald-300 hover:border-emerald-400/30"
+            }`}
+            title="Replay Liquid Glass crest animation & Crystal Vault Shimmer chime"
+            aria-label="Replay crest animation with sound"
+          >
+            <Sparkles className="w-3 h-3" />
+            <span>Reveal</span>
+          </button>
         </div>
 
         {/* Navigation / User Controls */}

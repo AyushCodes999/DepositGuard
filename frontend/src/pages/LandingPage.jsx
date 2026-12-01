@@ -3,6 +3,8 @@ import { useAuth } from "../context/AuthContext";
 import CircularGallery from "../components/CircularGallery";
 import IndianArchitectureArtwork from "../components/IndianArchitectureArtwork";
 import BrandLogo from "../components/BrandLogo";
+import { Sparkles } from "lucide-react";
+import { triggerInteractiveBrandReplay } from "../utils/crystalVaultShimmer";
 import LandlordProfileModal from "../components/LandlordProfileModal";
 import { DUMMY_PROPERTIES } from "../data/dummyProperties";
 import { api } from "../api/client";
@@ -562,16 +564,29 @@ export default function LandingPage({ onNavigate }) {
 
         {/* Top Navbar: Minimal & Transparent over Sky */}
         <header className="absolute top-0 left-0 right-0 z-20 w-full px-6 sm:px-10 md:px-12 lg:px-16 xl:px-20 h-24 sm:h-28 flex items-center justify-between pointer-events-auto">
-          {/* Brand Wordmark */}
-          <div
-            onClick={() => {
-              window.scrollTo({ top: 0, behavior: "smooth" });
-              onNavigate("landing");
-            }}
-            className="flex items-center space-x-3 cursor-pointer select-none group"
-            title="DepositGuard Home"
-          >
-            <BrandLogo variant="light" className="h-16 sm:h-18 md:h-20 lg:h-22" />
+          {/* Brand Wordmark + Optional Interactive Reveal Replay */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <div
+              onClick={() => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                onNavigate("landing");
+              }}
+              className="flex items-center space-x-3 cursor-pointer select-none group"
+              title="DepositGuard Home"
+            >
+              <BrandLogo variant="light" className="h-16 sm:h-18 md:h-20 lg:h-22" />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => triggerInteractiveBrandReplay({ withSound: true })}
+              className="hidden sm:inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide bg-white/65 hover:bg-white border border-stone-300/80 hover:border-emerald-700/40 text-stone-600 hover:text-emerald-800 backdrop-blur-sm shadow-sm transition-all duration-200 cursor-pointer opacity-80 hover:opacity-100"
+              title="Replay Liquid Glass crest animation & Crystal Vault Shimmer chime"
+              aria-label="Replay crest animation with sound"
+            >
+              <Sparkles className="w-3 h-3" />
+              <span>Reveal</span>
+            </button>
           </div>
 
           {/* Right Navigation */}

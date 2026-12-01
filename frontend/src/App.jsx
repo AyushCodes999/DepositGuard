@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import GuardBotWidget from "./components/GuardBotWidget";
 import Particles from "./components/ui/Particles";
+import RefreshSplashLoader from "./components/RefreshSplashLoader";
 import LandingPage from "./pages/LandingPage";
 import AuthPage from "./pages/AuthPage";
 import DashboardPage from "./pages/DashboardPage";
@@ -134,16 +135,26 @@ function AppContent() {
     navigateTo("inspection");
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400">
-        <div className="inline-block animate-spin w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full mb-2"></div>
-      </div>
-    );
-  }
+  const [splashActive, setSplashActive] = useState(true);
+  const splashThemeMode =
+    currentPage === "landing" || dashboardTheme === "day" ? "light" : "dark";
 
   return (
-    <div className={`min-h-screen flex flex-col font-sans antialiased transition-colors duration-500 relative ${
+    <>
+      <RefreshSplashLoader
+        isAuthLoading={loading}
+        themeMode={splashThemeMode}
+        onActiveChange={setSplashActive}
+      />
+      {loading ? (
+        <div
+          className="min-h-screen"
+          style={{
+            backgroundColor: splashThemeMode === "dark" ? "#020617" : "#FAF8F5",
+          }}
+        />
+      ) : (
+        <div className={`min-h-screen flex flex-col font-sans antialiased transition-colors duration-500 relative ${
       currentPage === "landing"
         ? "bg-[#FAF8F5] text-slate-900 selection:bg-emerald-800 selection:text-white"
         : dashboardTheme === "day"
@@ -156,17 +167,19 @@ function AppContent() {
           <div style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}>
             <Particles
               key={dashboardTheme}
+              dpr={1.25}
+              paused={splashActive}
               particleColors={
                 dashboardTheme === "day"
                   ? ["#B45309", "#047857", "#A8A29E", "#D97706", "#78716C"]
                   : ["#10b981", "#059669", "#0d9488", "#14b8a6", "#34d399", "#64748b"]
               }
-              particleCount={dashboardTheme === "day" ? 80 : 230}
+              particleCount={dashboardTheme === "day" ? 50 : 115}
               particleSpread={dashboardTheme === "day" ? 8 : 10}
-              speed={dashboardTheme === "day" ? 0.08 : 0.15}
-              particleBaseSize={dashboardTheme === "day" ? 60 : 100}
-              glow={dashboardTheme === "day" ? 0.15 : 0.6}
-              twinkle={dashboardTheme === "day" ? 0.12 : 0.35}
+              speed={dashboardTheme === "day" ? 0.08 : 0.14}
+              particleBaseSize={dashboardTheme === "day" ? 60 : 95}
+              glow={dashboardTheme === "day" ? 0.15 : 0.55}
+              twinkle={dashboardTheme === "day" ? 0.12 : 0.3}
               moveParticlesOnHover
               hoverEffect="parallax"
               lightMode={dashboardTheme === "day"}
@@ -278,7 +291,9 @@ function AppContent() {
           <Footer onNavigate={navigateTo} />
         </div>
       )}
-    </div>
+        </div>
+      )}
+    </>
   );
 }
 
